@@ -70,7 +70,7 @@
     inline-size: max-content;
     padding: var(--space-sm) 2rem 2rem var(--space-xs);
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         grid-column: 1;
         grid-row: r-head-end / span 1;
         align-self: center;

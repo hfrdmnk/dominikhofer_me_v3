@@ -14,7 +14,7 @@
     padding-block-start: var(--safe-pad-block-start);
     padding-block-end: var(--safe-pad-block-end);
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows:
             [r-head] auto [r-head-end] var(--mobile-headroom) [r-body] minmax(0, 1fr) [r-body-end] var(--footer-gap) [r-foot] auto [r-end];
@@ -42,7 +42,7 @@
         grid-column: breakout-start / breakout-end;
     }
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         grid-column: 1;
         display: block;
         inline-size: 100%;
@@ -59,7 +59,7 @@
     font-size: var(--text-base);
     color: var(--tertiary);
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         grid-column: 1;
         z-index: 20;
         align-self: center;
@@ -73,7 +73,7 @@
     justify-self: start;
     color: inherit;
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         grid-column: auto;
     }
 }
@@ -88,7 +88,7 @@
     white-space: nowrap;
     color: inherit;
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         display: none;
     }
 }
@@ -111,7 +111,7 @@
     block-size: calc(100dvh - var(--pad-block) - var(--topbar-line) - var(--headroom) - var(--pad-block));
     min-inline-size: max-content;
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         grid-column: 1;
         grid-row: r-head / r-head-end;
         inset-block-start: var(--safe-pad-block-start);
@@ -129,7 +129,7 @@
 .nav__toggle {
     display: none;
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         display: grid;
         position: relative;
         z-index: 2;
@@ -220,7 +220,7 @@
         }
     }
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         position: fixed;
         inset: 0;
         z-index: 1;
@@ -266,7 +266,7 @@
         transform: translateY(-50%);
     }
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         display: none;
     }
 }
@@ -280,7 +280,7 @@
     color: var(--tertiary);
     font-size: var(--text-sm);
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         display: inline-flex;
         position: absolute;
         inset-inline-start: var(--safe-pad-inline-start);
@@ -294,7 +294,7 @@
 .nav__root {
     display: none;
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         display: list-item;
     }
 }
@@ -361,7 +361,7 @@
     flex-direction: column;
     gap: var(--space-2xs);
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         gap: var(--space-md);
         margin-block-start: 2.75rem;
         padding-block-start: var(--space-xl);
@@ -398,7 +398,7 @@
     }
 }
 
-@media (width < 60rem) {
+@media (width < 64rem) {
     body::before {
         content: "";
         position: fixed;
@@ -419,7 +419,7 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) and (width < 60rem) {
+@media (prefers-reduced-motion: reduce) and (width < 64rem) {
     .nav {
         transform: none;
         transition: opacity 160ms ease, visibility 0s linear 160ms;
@@ -469,7 +469,7 @@
         }
     }
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         display: none;
     }
 }

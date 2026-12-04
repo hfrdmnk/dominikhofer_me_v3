@@ -29,7 +29,7 @@
     margin-inline: calc(var(--breakout) * -1);
     margin-block-start: var(--space-xl);
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         inline-size: 100%;
         max-inline-size: 100%;
         margin-inline: 0;

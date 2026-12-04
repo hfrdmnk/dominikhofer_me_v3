@@ -6,7 +6,7 @@ import { visit, SKIP } from "unist-util-visit";
 
 const SITE_HOST = "dominikhofer.me";
 const VIDEO_EXTENSIONS = new Set([".mp4", ".webm", ".mov"]);
-export const DEFAULT_SIZES = "(max-width: 60rem) calc(100vw - 3rem), 45rem";
+export const DEFAULT_SIZES = "(max-width: 64rem) calc(100vw - 3rem), 45rem";
 export const DEFAULT_WIDTHS = [480, 768, 1200, 1440];
 
 const escapeAttribute = (value) =>

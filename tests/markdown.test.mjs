@@ -24,7 +24,7 @@ test("bundle images become pictures with AVIF and WebP sources", async () => {
   assert.deepEqual([avif.tag, avif.type, avif.src], ["source", "image/avif", "photo.png"]);
   assert.deepEqual([webp.tag, webp.type, webp.format], ["source", "image/webp", "webp"]);
   assert.deepEqual(avif.widths, [480, 768, 1200, 1440]);
-  assert.equal(avif.sizes, "(max-width: 60rem) calc(100vw - 3rem), 45rem");
+  assert.equal(avif.sizes, "(max-width: 64rem) calc(100vw - 3rem), 45rem");
   assert.deepEqual(
     [img.tag, img.alt, img.format, img.loading, img.decoding],
     ["img", "Raster image", "png", "lazy", "async"],

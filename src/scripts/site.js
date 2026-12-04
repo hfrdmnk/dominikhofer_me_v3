@@ -4,7 +4,7 @@
   if (menu) {
     const toggle = menu.querySelector("[data-menu-toggle]");
     const panel = menu.querySelector("[data-menu-panel]");
-    const compactMenu = window.matchMedia("(width < 60rem)");
+    const compactMenu = window.matchMedia("(width < 64rem)");
 
     const setMenuOpen = (open, returnFocus = false) => {
       menu.toggleAttribute("data-menu-open", open);
@@ -323,7 +323,7 @@
   const startParticles = () => {
     if (particleSource) return;
     particleSource = document.querySelector(
-      window.matchMedia("(width < 60rem)").matches
+      window.matchMedia("(width < 64rem)").matches
         ? ".nav__now [data-now-playing-particle]"
         : ".topbar__now [data-now-playing-particle]",
     );

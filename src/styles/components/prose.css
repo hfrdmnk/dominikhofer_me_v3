@@ -127,7 +127,7 @@
         }
     }
 
-    @media (width < 60rem) {
+    @media (width < 64rem) {
         ol {
             padding-inline-start: var(--space-lg);
         }
@@ -206,7 +206,7 @@
         inline-size: calc(100% + (2 * var(--breakout)));
         margin-inline: calc(var(--breakout) * -1);
 
-        @media (width < 60rem) {
+        @media (width < 64rem) {
             inline-size: 100%;
             margin-inline: 0;
         }
