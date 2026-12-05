@@ -54,7 +54,7 @@ The Spotify refresh token and the PDS session are stored in D1, in the same keyâ
    pnpm exec wrangler secret put ATP_APP_PASSWORD    # an app password for the scrobbler
    ```
 
-   For the scrobbler, create an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with the Web API and the redirect URI `http://127.0.0.1:8888/callback`. Spotify requires the app's owner to have Premium. Store its credentials, then sign in once; the script stores the refresh token as `SPOTIFY_REFRESH_TOKEN`:
+   For the scrobbler, create an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with the Web API and the redirect URI `http://127.0.0.1:8888/callback`. Spotify requires the app's owner to have Premium. Store its credentials, then sign in once; the script prints the refresh token to store as the secret `SPOTIFY_REFRESH_TOKEN`, with Wrangler or in the Worker's settings in the Cloudflare dashboard:
 
    ```sh
    pnpm exec wrangler secret put SPOTIFY_CLIENT_ID

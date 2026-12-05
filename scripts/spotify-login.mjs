@@ -1,7 +1,6 @@
-// Authorizes the scrobbler to read your Spotify listening history once, and stores its
-// refresh token as the Worker secret SPOTIFY_REFRESH_TOKEN. See SEQUOIA.md.
+// Authorizes the scrobbler to read your Spotify listening history once, and prints the
+// refresh token for the Worker secret SPOTIFY_REFRESH_TOKEN. See SEQUOIA.md.
 // Usage: SPOTIFY_CLIENT_ID=… SPOTIFY_CLIENT_SECRET=… node scripts/spotify-login.mjs
-import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 
 const { SPOTIFY_CLIENT_ID: clientId, SPOTIFY_CLIENT_SECRET: clientSecret } = process.env;
@@ -47,10 +46,7 @@ const server = createServer(async (request, response) => {
     return;
   }
   response.end("Done. You can close this tab.");
-  execFileSync("pnpm", ["exec", "wrangler", "secret", "put", "SPOTIFY_REFRESH_TOKEN"], {
-    input: data.refresh_token,
-    stdio: ["pipe", "inherit", "inherit"],
-  });
+  console.log(`Store this as the Worker secret SPOTIFY_REFRESH_TOKEN:\n\n${data.refresh_token}\n`);
 });
 
 server.listen(8888, "127.0.0.1", () => console.log(`Open this URL and allow access:\n\n${authorizeUrl}\n`));
