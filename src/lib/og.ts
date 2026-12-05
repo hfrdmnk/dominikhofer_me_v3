@@ -56,8 +56,8 @@ let fonts: Promise<{ title: Buffer; text: Buffer }> | undefined;
 /** Renders the 1200×630 Open Graph image for a page. */
 export async function renderOgImage({ slug, title }: { slug: string; title: string }): Promise<Buffer> {
   fonts ??= Promise.all([
-    readFile(asset("fonts/Newsreader48pt-Medium.ttf")),
-    readFile(asset("fonts/Go-Regular.ttf")),
+    readFile(asset("fonts/iAWriterQuattroS-Medium.ttf")),
+    readFile(asset("fonts/iAWriterQuattroS-Regular.ttf")),
   ]).then(([title, text]) => ({ title, text }));
   const { title: titleFont, text: textFont } = await fonts;
   const day = weekday(BUILD_TIME);
@@ -72,7 +72,7 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
       props: {
         style: { display: "flex", position: "relative", width: 1200, height: 630 },
         children: [
-          text(slug, { top: 242, fontFamily: "Go", fontSize: 24, color: "#737373" }),
+          text(slug, { top: 242, fontSize: 24, color: "#737373" }),
           {
             type: "div",
             props: {
@@ -80,13 +80,13 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
               children: wrapTitle(title).map((line) => ({
                 type: "div",
                 props: {
-                  style: { fontFamily: "Newsreader", fontSize: 48, lineHeight: 1, color: "#171717", whiteSpace: "pre" },
+                  style: { fontWeight: 500, fontSize: 40, lineHeight: 1, color: "#171717", whiteSpace: "pre" },
                   children: line,
                 },
               })),
             },
           },
-          text("dominikhofer.me", { top: 546, fontFamily: "Go", fontSize: 20, color: ACCENTS[day] }),
+          text("dominikhofer.me", { top: 546, fontSize: 20, color: ACCENTS[day] }),
         ],
       },
     } as any,
@@ -94,14 +94,14 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Newsreader", data: titleFont, weight: 500 },
-        { name: "Go", data: textFont, weight: 400 },
+        { name: "iA Writer Quattro", data: textFont, weight: 400 },
+        { name: "iA Writer Quattro", data: titleFont, weight: 500 },
       ],
     },
   );
 
   const marker = await sharp(await readFile(asset(`images/og-marker-${day}.png`)))
-    .resize(158, 24, { fit: "fill", kernel: "lanczos3" })
+    .resize(182, 24, { fit: "fill", kernel: "lanczos3" })
     .png()
     .toBuffer();
   return sharp(await readFile(asset("images/og-base.png")))
