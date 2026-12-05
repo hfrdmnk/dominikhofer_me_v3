@@ -124,14 +124,16 @@
 
         .tilt-photo__tooltip {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            translate: -50% 0;
+            scale: 1;
         }
     }
 
     @media (hover: hover) and (pointer: fine) {
         &:hover .tilt-photo__tooltip {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            translate: -50% 0;
+            scale: 1;
         }
     }
 }
@@ -147,11 +149,20 @@
     block-size: 100%;
 }
 
+/* Shares the surface's offset and rotation, but not its pointer tilt, so the tooltip sits on the photo's top edge. */
+.tilt-photo__tooltip-anchor {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    translate: var(--photo-offset-x) var(--photo-offset-y);
+    rotate: var(--photo-rotation);
+}
+
 .tilt-photo__tooltip {
     position: absolute;
-    inset-block-end: calc(100% - var(--photo-offset-y) + var(--space-md) + var(--space-2xs));
-    inset-inline-start: calc(50% + var(--photo-offset-x));
-    z-index: 4;
+    inset-block-end: calc(100% + var(--space-sm));
+    inset-inline-start: 50%;
     max-inline-size: 12rem;
     padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius);
@@ -163,12 +174,14 @@
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    translate: -50% 0;
-    transform: translateY(0.25rem) scale(0.97);
+    /* Not transform: lightningcss drops a translate that precedes a transform in the same rule. */
+    translate: -50% 0.25rem;
+    scale: 0.97;
     transform-origin: bottom center;
     transition:
         opacity 150ms ease-out,
-        transform 150ms ease-out;
+        translate 150ms ease-out,
+        scale 150ms ease-out;
 
     &::after {
         content: "";

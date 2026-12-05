@@ -24,5 +24,9 @@ const image = await assetImage(Astro.props.image);
   <div class="tilt-photo__surface">
     <ResponsiveImage image={image} alt={alt} class="tilt-photo__image" pictureClass="tilt-photo__picture" sizes="128px" widths={[128, 256]} />
   </div>
-  {tooltip && <span class="tilt-photo__tooltip" id={tooltipId} role="tooltip">{tooltip}</span>}
+  {tooltip && (
+    <span class="tilt-photo__tooltip-anchor">
+      <span class="tilt-photo__tooltip" id={tooltipId} role="tooltip">{tooltip}</span>
+    </span>
+  )}
 </figure>
