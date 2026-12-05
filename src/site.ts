@@ -27,7 +27,7 @@ export const SITE = {
     findsCollection:
       "at://did:plc:fthx2gjakdj4ynxxu5vysjty/network.cosmik.collection/3mmg5d62hv62f",
   },
-  lastfm: {
-    user: "dmnkhfr",
+  teal: {
+    profile: "https://teal.fm/profile/dominikhofer.me",
   },
 } as const;

@@ -27,16 +27,20 @@ export interface AtprotoRecord<T = Record<string, any>> {
   value: T;
 }
 
-/** Fetches all records of a collection from the site's PDS, following cursors. */
+/**
+ * Fetches all records of a collection from the site's PDS, newest record key first, following cursors.
+ * With `limit`, fetches only the newest `limit` records (at most 100).
+ */
 export async function listRecords<T = Record<string, any>>(
   collection: string,
+  limit?: number,
 ): Promise<{ ok: boolean; records: AtprotoRecord<T>[] }> {
   const pds = await getPds();
   if (!pds) return { ok: false, records: [] };
   const records: AtprotoRecord<T>[] = [];
   let cursor = "";
   for (let page = 0; page < 20; page += 1) {
-    const query = new URLSearchParams({ repo: SITE.atproto.did, collection, limit: "100" });
+    const query = new URLSearchParams({ repo: SITE.atproto.did, collection, limit: String(limit ?? 100) });
     if (cursor) query.set("cursor", cursor);
     try {
       const response = await fetch(`${pds}/xrpc/com.atproto.repo.listRecords?${query}`);
@@ -48,7 +52,7 @@ export async function listRecords<T = Record<string, any>>(
       console.warn(`atproto: fetching ${collection} failed: ${error}`);
       return { ok: false, records };
     }
-    if (!cursor) break;
+    if (!cursor || limit) break;
   }
   return { ok: true, records };
 }

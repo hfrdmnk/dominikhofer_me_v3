@@ -32,7 +32,6 @@ export default defineConfig({
   },
   env: {
     schema: {
-      LASTFM_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       // Authorizes the deploy workflow's POST /ap/sync.
       FEDIFY_SYNC_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
     },

@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "played_at": "2026-12-05T10:04:00.000Z",
+      "track": {
+        "name": "Skipped Song",
+        "duration_ms": 300000,
+        "artists": [{ "name": "Second Artist" }],
+        "album": { "name": "Second Album" },
+        "external_ids": { "isrc": "CH0000000002" },
+        "external_urls": { "spotify": "https://open.spotify.com/track/second" }
+      }
+    },
+    {
+      "played_at": "2026-12-05T10:03:30.250Z",
+      "track": {
+        "name": "Full Song",
+        "duration_ms": 210000,
+        "artists": [{ "name": "First Artist" }, { "name": "Featured Artist" }],
+        "album": { "name": "First Album" },
+        "external_ids": { "isrc": "CH0000000001" },
+        "external_urls": { "spotify": "https://open.spotify.com/track/first" }
+      }
+    }
+  ]
+}

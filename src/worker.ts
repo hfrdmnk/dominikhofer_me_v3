@@ -4,6 +4,7 @@ import type { Message } from "@fedify/fedify";
 import { getLogger } from "@logtape/logtape";
 import { getContextData, getFederation } from "./federation";
 import { getKvStore, getMessageQueue } from "./lib/platform";
+import { scrobble, type ScrobblerEnv } from "./scrobbler";
 
 const logger = getLogger(["dominikhofer", "federation"]);
 
@@ -16,6 +17,8 @@ const PREFLIGHT_HEADERS = {
   "Access-Control-Allow-Headers": "*",
   "Access-Control-Max-Age": "86400",
 };
+
+const SCROBBLE_CRON = "*/5 * * * *";
 
 const DEPLOY_WORKFLOW_DISPATCH =
   "https://api.github.com/repos/hfrdmnk/dominikhofer_me_v3/actions/workflows/deploy.yml/dispatches";
@@ -44,9 +47,10 @@ export default {
       }
     }
   },
-  // Starts the deploy workflow on the cron in wrangler.jsonc, which rebuilds the site.
-  // GitHub's own schedule trigger runs late or not at all under load.
-  async scheduled(_controller, env) {
+  // Scrobbles Spotify on one cron in wrangler.jsonc. On the other, starts the deploy
+  // workflow, which rebuilds the site. GitHub's own schedule trigger runs late or not at all under load.
+  async scheduled(controller, env) {
+    if (controller.cron === SCROBBLE_CRON) return scrobble(env as Env & ScrobblerEnv);
     await getKvStore().deleteExpired();
     const { GITHUB_DEPLOY_TOKEN } = env as Env & { GITHUB_DEPLOY_TOKEN?: string };
     if (!GITHUB_DEPLOY_TOKEN) throw new Error("GITHUB_DEPLOY_TOKEN is not set");

@@ -17,7 +17,8 @@
   // Rebuilds the site every 2 hours through the Worker's scheduled() handler, which
   // starts the deploy workflow. Needs the GITHUB_DEPLOY_TOKEN secret: a fine-grained
   // token for this repository with "Actions: Read and write".
-  "triggers": { "crons": ["0 */2 * * *"] },
+  // Every 5 minutes, scrobbles Spotify to teal.fm (src/scrobbler.ts); see SEQUOIA.md for its secrets.
+  "triggers": { "crons": ["0 */2 * * *", "*/5 * * * *"] },
   // Fediverse state: followers, keys, announced posts, replies and Fedify's cache.
   // Created on the first deploy; apply migrations with `pnpm db:migrate`.
   "d1_databases": [{ "binding": "DB", "database_name": "dominikhofer-me", "migrations_dir": "migrations" }],

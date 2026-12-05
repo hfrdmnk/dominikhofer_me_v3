@@ -1,6 +1,5 @@
 ---
-import { LASTFM_API_KEY } from "astro:env/server";
-import { getLastTrack, trackLabel } from "../../lib/lastfm";
+import { getLastTrack, trackLabel } from "../../lib/teal";
 
 interface Props {
   /** `topbar` or `nav`, the BEM block of the surrounding chrome. */
@@ -8,7 +7,7 @@ interface Props {
 }
 
 const { block } = Astro.props;
-const track = await getLastTrack(LASTFM_API_KEY);
+const track = await getLastTrack();
 Astro.response.headers.set("Cache-Control", "public, max-age=60");
 ---
 {track && (

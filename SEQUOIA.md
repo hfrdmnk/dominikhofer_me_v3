@@ -10,7 +10,8 @@ The workflow serializes every production run. Sequoia state is restored from the
 
 Every page is prebuilt into `dist/client` and served as a static asset. The Worker (`src/worker.ts`) only runs for:
 
-- the Last.fm track in the top bar and navigation, a server island cached for 60 seconds,
+- the last played track in the top bar and navigation, a server island cached for 60 seconds that reads the newest teal.fm play from the PDS,
+- the Spotify scrobbler, every 5 minutes,
 - replies below posts, a server island that merges fediverse replies from D1 with live Bluesky replies,
 - the fediverse endpoints: `/.well-known/webfinger`, `/users/blog`, `/inbox`, `/ap/posts/{slug}` and `/ap/sync`.
 
@@ -28,6 +29,12 @@ Fedify keeps its state in Cloudflare: D1 (`DB`) for followers, keys, announced p
 
 Replies come from the first Bluesky post of `@dominikhofer.me` that linked the article: the post Sequoia recorded as `bskyPostRef` on the Standard Site document, or else the oldest post that a Bluesky search finds for the URL. Hidden replies and accounts that opt out of logged-out visibility are left out.
 
+## Scrobbler
+
+`src/scrobbler.ts` copies Spotify plays to [teal.fm](https://teal.fm). Every 5 minutes, the Worker's cron reads the last 50 plays from Spotify's recently played tracks and writes the ones newer than the newest `fm.teal.feed.play` record into the repo of `@dominikhofer.me`. Each record is keyed by the time its play ended, so the repo itself records what was already scrobbled. Spotify only lists plays of 30 seconds or more. The scrobbler has no HTTP endpoint: it reads only the Spotify account that signed in with `scripts/spotify-login.mjs` and writes only to the site's repo.
+
+The Spotify refresh token and the PDS session are stored in D1, in the same key–value table as Fedify's cache.
+
 ## Setup
 
 1. Create a Cloudflare API token with the *Edit Cloudflare Workers* template, plus *D1: Edit* and *Queues: Edit*.
@@ -43,8 +50,16 @@ Replies come from the first Bluesky post of `@dominikhofer.me` that linked the a
 3. Add the Worker's secrets once:
 
    ```sh
-   pnpm exec wrangler secret put LASTFM_API_KEY
    pnpm exec wrangler secret put FEDIFY_SYNC_TOKEN   # the same value as the GitHub secret
+   pnpm exec wrangler secret put ATP_APP_PASSWORD    # an app password for the scrobbler
+   ```
+
+   For the scrobbler, create an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with the Web API and the redirect URI `http://127.0.0.1:8888/callback`. Spotify requires the app's owner to have Premium. Store its credentials, then sign in once; the script stores the refresh token as `SPOTIFY_REFRESH_TOKEN`:
+
+   ```sh
+   pnpm exec wrangler secret put SPOTIFY_CLIENT_ID
+   pnpm exec wrangler secret put SPOTIFY_CLIENT_SECRET
+   SPOTIFY_CLIENT_ID=… SPOTIFY_CLIENT_SECRET=… node scripts/spotify-login.mjs
    ```
 
 4. Run the workflow. The first deploy creates the D1 database, the KV namespace and the queue, and serves the site on `dominikhofer-me.<account>.workers.dev`. Attach `dominikhofer.me` as a custom domain in the Worker's settings (*Domains & Routes*); the domain must not have other DNS records for the same name. Publishing to Sequoia and the fediverse only runs on `main`.
@@ -57,12 +72,12 @@ The Workers free plan allows 10 ms of CPU time per request. Signing deliveries a
 
 ```sh
 pnpm dev             # Astro dev server, with local D1, KV and queue
-pnpm test            # Markdown and Last.fm tests
+pnpm test            # Markdown, blogroll and scrobbler tests
 pnpm check           # type check
 pnpm build && pnpm preview   # the built Worker in workerd
 ```
 
-Put `LASTFM_API_KEY` and `FEDIFY_SYNC_TOKEN` in `.env` to use them locally. Apply the database schema locally with `pnpm exec wrangler d1 migrations apply DB --local`.
+Put `FEDIFY_SYNC_TOKEN` in `.env` to use it locally. Apply the database schema locally with `pnpm exec wrangler d1 migrations apply DB --local`.
 
 ## Self-hosting
 
