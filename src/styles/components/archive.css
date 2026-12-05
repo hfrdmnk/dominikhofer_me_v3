@@ -74,18 +74,103 @@
     }
 }
 
-.archive-nav__toggle {
+.archive-nav__toggles {
+    display: flex;
     flex: none;
+    align-self: center;
+    gap: var(--space-sm);
+
+    @media (width < 64rem) {
+        align-self: flex-start;
+    }
+}
+
+.archive-nav__toggle {
+    position: relative;
+    display: grid;
     padding: 0;
     border: 0;
     color: inherit;
     background: transparent;
     transition: color 150ms ease;
 
+    .icon {
+        grid-area: 1 / 1;
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+    }
+
+    &[aria-pressed="true"] .icon:first-of-type,
+    &:not([aria-pressed="true"]) .icon:last-of-type {
+        visibility: hidden;
+    }
+
     &:hover,
     &:focus-visible,
     &[aria-pressed="true"] {
         color: var(--accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: var(--space-2xs);
+    }
+
+    &:focus-visible .archive-nav__tooltip {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover .archive-nav__tooltip {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+}
+
+.archive-nav__tooltip {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-xs));
+    inset-inline-start: 50%;
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--radius);
+    background: var(--tooltip-bg);
+    color: var(--tooltip-fg);
+    font-size: var(--text-xs);
+    line-height: 1.25;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    translate: -50% 0;
+    transform: translateY(-0.25rem) scale(0.97);
+    transform-origin: top center;
+    transition:
+        opacity 150ms ease-out,
+        transform 150ms ease-out;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset-block-end: 100%;
+        inset-inline-start: 50%;
+        border: 0.3rem solid transparent;
+        border-block-end-color: var(--tooltip-bg);
+        translate: -50% 0;
+    }
+
+    @media (width < 64rem) {
+        inset-inline-start: 0;
+        translate: none;
+        transform-origin: top left;
+
+        &::after {
+            inset-inline-start: 0.5625rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
     }
 }
 

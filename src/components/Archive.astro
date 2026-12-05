@@ -1,7 +1,11 @@
 ---
 import { getArchiveItems } from "../lib/content";
 import { formatDate, isoDate, year } from "../lib/dates";
+import EnvelopeMegaphone from "./icons/EnvelopeMegaphone.astro";
+import EnvelopeMegaphoneFilled from "./icons/EnvelopeMegaphoneFilled.astro";
 import OpenNewWindow from "./icons/OpenNewWindow.astro";
+import Star from "./icons/Star.astro";
+import StarFilled from "./icons/StarFilled.astro";
 
 interface Props {
   count?: number;
@@ -37,8 +41,16 @@ const showFavorites = filter === "favorite";
           <a href={`#posts-${key}`} data-archive-year-link={key} aria-current={index === 0 ? "location" : undefined}>{key} ({group.length})</a>
         ))}
       </div>
-      <button class="archive-nav__toggle" type="button" aria-pressed="false" data-newsletter-toggle>Hide newsletter issues</button>
-      <button class="archive-nav__toggle" type="button" aria-pressed="false" data-favorite-toggle>Show only favorites</button>
+      <div class="archive-nav__toggles">
+        <button class="archive-nav__toggle" type="button" aria-pressed="false" data-newsletter-toggle>
+          <EnvelopeMegaphone /><EnvelopeMegaphoneFilled />
+          <span class="archive-nav__tooltip">Hide newsletter issues</span>
+        </button>
+        <button class="archive-nav__toggle" type="button" aria-pressed="false" data-favorite-toggle>
+          <Star /><StarFilled />
+          <span class="archive-nav__tooltip">Show only favorites</span>
+        </button>
+      </div>
     </nav>
   )}
   <ul class="post-list archive__list">
