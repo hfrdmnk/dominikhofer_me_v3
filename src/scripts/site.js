@@ -111,7 +111,7 @@
       window.location.assign(url.toString());
     });
 
-    newsletterToggle.setAttribute("aria-pressed", String(hideNewsletter));
+    newsletterToggle.setAttribute("aria-pressed", String(!hideNewsletter));
     newsletterToggle.addEventListener("click", () => {
       const url = new URL(window.location.href);
       if (hideNewsletter) url.searchParams.delete("newsletter");

@@ -118,18 +118,22 @@
 
     &:focus-visible .archive-nav__tooltip {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        translate: var(--tooltip-x) 0;
+        scale: 1;
     }
 
     @media (hover: hover) and (pointer: fine) {
         &:hover .archive-nav__tooltip {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            translate: var(--tooltip-x) 0;
+            scale: 1;
         }
     }
 }
 
 .archive-nav__tooltip {
+    --tooltip-x: -50%;
+
     position: absolute;
     inset-block-start: calc(100% + var(--space-xs));
     inset-inline-start: 50%;
@@ -142,12 +146,14 @@
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    translate: -50% 0;
-    transform: translateY(-0.25rem) scale(0.97);
+    /* Not transform: lightningcss drops a translate that precedes a transform in the same rule. */
+    translate: var(--tooltip-x) -0.25rem;
+    scale: 0.97;
     transform-origin: top center;
     transition:
         opacity 150ms ease-out,
-        transform 150ms ease-out;
+        translate 150ms ease-out,
+        scale 150ms ease-out;
 
     &::after {
         content: "";
@@ -160,8 +166,9 @@
     }
 
     @media (width < 64rem) {
+        --tooltip-x: 0;
+
         inset-inline-start: 0;
-        translate: none;
         transform-origin: top left;
 
         &::after {
