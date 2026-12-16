@@ -68,6 +68,7 @@ const ogImage = new URL(social.image, SITE.url).href;
   <link rel="me" href={SITE.mastodon.profile}>
   <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={SITE.title}>
   <link rel="alternate" type="application/rss+xml" href={SITE.newsletter.feed} title={SITE.newsletter.title}>
+  <link rel="blogroll" type="text/x-opml" href="/.well-known/following.opml">
   {sequoia.publicationUri && <link rel="site.standard.publication" href={sequoia.publicationUri}>}
   {atUri && <link rel="site.standard.document" href={atUri}>}
   <slot name="head" />
