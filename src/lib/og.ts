@@ -110,7 +110,7 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
       height: 630,
       fonts: [
         { name: "Strichpunkt Sans", data: textFont, weight: 400 },
-        // A static instance at the headings' weight 450 and 115% width; Satori can't set variable axes.
+        // A static instance at the headings' weight 450 and 110% width; Satori can't set variable axes.
         { name: "Strichpunkt Sans Title", data: titleFont, weight: 400 },
       ],
     },
