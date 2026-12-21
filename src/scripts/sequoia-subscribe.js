@@ -45,7 +45,7 @@ const styles = `
 	border: none;
 	border-radius: var(--sequoia-border-radius, 8px);
 	font-size: 0.875rem;
-	font-weight: 500;
+	font-weight: 450;
 	cursor: pointer;
 	text-decoration: none;
 	transition: background-color 0.15s ease;

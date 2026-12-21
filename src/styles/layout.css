@@ -234,7 +234,6 @@
         backdrop-filter: blur(1rem);
         color: var(--secondary);
         font-size: var(--text-lg);
-        font-weight: 300;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;

@@ -3,7 +3,7 @@ export const SITE = {
   title: "Dominik Hofer",
   locale: "en-US",
   timeZone: "Europe/Zurich",
-  version: "3.2",
+  version: "3.3",
   location: "Bern, CH",
   description: "Dominik Hofer. Striving for Simplicity in a complex World.",
   replyEmail: "hi@dominikhofer.me",

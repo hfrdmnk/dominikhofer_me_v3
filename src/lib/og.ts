@@ -56,8 +56,8 @@ let fonts: Promise<{ title: Buffer; text: Buffer }> | undefined;
 /** Renders the 1200×630 Open Graph image for a page. */
 export async function renderOgImage({ slug, title }: { slug: string; title: string }): Promise<Buffer> {
   fonts ??= Promise.all([
-    readFile(asset("fonts/iAWriterQuattroS-Medium.ttf")),
-    readFile(asset("fonts/iAWriterQuattroS-Regular.ttf")),
+    readFile(asset("fonts/StrichpunktSans-Title.ttf")),
+    readFile(asset("fonts/StrichpunktSans-Regular.ttf")),
   ]).then(([title, text]) => ({ title, text }));
   const { title: titleFont, text: textFont } = await fonts;
   const day = weekday(BUILD_TIME);
@@ -80,7 +80,7 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
               children: wrapTitle(title).map((line) => ({
                 type: "div",
                 props: {
-                  style: { fontWeight: 500, fontSize: 40, lineHeight: 1, color: "#171717", whiteSpace: "pre" },
+                  style: { fontFamily: "Strichpunkt Sans Title", fontSize: 40, lineHeight: 1, color: "#171717", whiteSpace: "pre" },
                   children: line,
                 },
               })),
@@ -94,14 +94,15 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
       width: 1200,
       height: 630,
       fonts: [
-        { name: "iA Writer Quattro", data: textFont, weight: 400 },
-        { name: "iA Writer Quattro", data: titleFont, weight: 500 },
+        { name: "Strichpunkt Sans", data: textFont, weight: 400 },
+        // A static instance at the headings' weight 450 and 115% width; Satori can't set variable axes.
+        { name: "Strichpunkt Sans Title", data: titleFont, weight: 400 },
       ],
     },
   );
 
   const marker = await sharp(await readFile(asset(`images/og-marker-${day}.png`)))
-    .resize(182, 24, { fit: "fill", kernel: "lanczos3" })
+    .resize(161, 24, { fit: "fill", kernel: "lanczos3" })
     .png()
     .toBuffer();
   return sharp(await readFile(asset("images/og-base.png")))

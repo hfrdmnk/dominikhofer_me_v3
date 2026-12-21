@@ -1,8 +1,17 @@
 /* Prose */
 .prose {
+    --italic-weight: var(--font-italic-regular);
+
     max-inline-size: var(--measure);
     color: var(--secondary);
     font-size: var(--text-base);
+
+    /* Match the sans x-height so italics sit level with the surrounding text */
+    :is(em, i) {
+        font-family: var(--font-italic);
+        font-size-adjust: var(--font-sans-ex-height);
+        font-weight: var(--italic-weight);
+    }
 
     > * + * {
         margin-block-start: var(--space-md);
@@ -56,8 +65,7 @@
     }
 
     strong {
-        color: var(--primary);
-        font-weight: 500;
+        --italic-weight: var(--font-italic-bold);
     }
 
     /* Special blocks get breathing room, except at the very start/end */
@@ -67,9 +75,11 @@
     }
 
     blockquote {
+        --italic-weight: var(--font-italic-medium);
+
         color: var(--primary);
         font-size: var(--text-lg);
-        font-weight: 500;
+        font-weight: 450;
 
         p + p {
             margin-block-start: var(--space-md);
@@ -93,6 +103,8 @@
 
         /* Attribution: final italic-only paragraph, authored as `_— Peter Suhm_` */
         p:last-of-type:has(> em:only-child) {
+            --italic-weight: var(--font-italic-regular);
+
             color: var(--secondary);
             font-size: var(--text-base);
             font-weight: 400;

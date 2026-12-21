@@ -1,16 +1,18 @@
 /* Fonts */
 @font-face {
-    font-family: "iA Writer Quattro";
-    src: url("/fonts/iAWriterQuattroV.woff2") format("woff2");
-    font-weight: 400 700;
+    font-family: "Strichpunkt Sans";
+    src: url("/fonts/StrichpunktSansV.woff2") format("woff2");
+    font-weight: 400 550;
+    font-stretch: 100% 115%;
     font-style: normal;
     font-display: swap;
 }
 
+/* Optical size pinned to 18, about the size italics render at next to 1rem body text */
 @font-face {
-    font-family: "iA Writer Quattro";
-    src: url("/fonts/iAWriterQuattroV-Italic.woff2") format("woff2");
-    font-weight: 400 700;
+    font-family: "Newsreader";
+    src: url("/fonts/NewsreaderV-Italic.woff2") format("woff2");
+    font-weight: 370 560;
     font-style: italic;
     font-display: swap;
 }

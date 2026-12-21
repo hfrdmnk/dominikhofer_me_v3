@@ -19,8 +19,11 @@
 .intro__updated {
     margin-block-start: var(--space-xs);
     color: var(--tertiary);
+    font-family: var(--font-italic);
     font-size: var(--text-sm);
+    font-size-adjust: var(--font-sans-ex-height);
     font-style: italic;
+    font-weight: var(--font-italic-regular);
 }
 
 .intro__cover-frame {

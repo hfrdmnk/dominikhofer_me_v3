@@ -5,8 +5,14 @@ h3,
 h4,
 h5,
 h6 {
-    font-weight: 500;
+    font-weight: 450;
+    font-stretch: 115%;
     line-height: 1.2;
+}
+
+b,
+strong {
+    font-weight: var(--weight-bold);
 }
 
 a {

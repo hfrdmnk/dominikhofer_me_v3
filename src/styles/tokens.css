@@ -29,7 +29,14 @@
     --tooltip-fg: #fff;
 
     /* Font stacks */
-    --font-sans: "iA Writer Quattro", system-ui, sans-serif;
+    --font-sans: "Strichpunkt Sans", system-ui, sans-serif;
+    --font-sans-ex-height: 0.51;
+    --font-italic: "Newsreader", serif;
+    --weight-bold: 550;
+    /* Newsreader Italic weights as dark as the sans at 400, 450 and --weight-bold */
+    --font-italic-regular: 370;
+    --font-italic-medium: 420;
+    --font-italic-bold: 560;
 
     /* Font sizes */
     --text-xs: 0.75rem;
