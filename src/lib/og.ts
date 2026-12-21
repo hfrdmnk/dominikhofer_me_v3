@@ -72,18 +72,33 @@ export async function renderOgImage({ slug, title }: { slug: string; title: stri
       props: {
         style: { display: "flex", position: "relative", width: 1200, height: 630 },
         children: [
-          text(slug, { top: 242, fontSize: 24, color: "#737373" }),
           {
             type: "div",
             props: {
-              style: { position: "absolute", left: 64, top: 298, display: "flex", flexDirection: "column", gap: 8 },
-              children: wrapTitle(title).map((line) => ({
+              // Centers the title alone, raised 15px above the middle so it sits at the optical center.
+              style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", paddingLeft: 64, paddingBottom: 30 },
+              children: {
                 type: "div",
                 props: {
-                  style: { fontFamily: "Strichpunkt Sans Title", fontSize: 40, lineHeight: 1, color: "#171717", whiteSpace: "pre" },
-                  children: line,
+                  style: { position: "relative", display: "flex", flexDirection: "column", gap: 8 },
+                  children: [
+                    {
+                      type: "div",
+                      props: {
+                        style: { position: "absolute", left: 0, bottom: "100%", paddingBottom: 28, fontSize: 24, lineHeight: 1, color: "#737373", whiteSpace: "pre" },
+                        children: slug,
+                      },
+                    },
+                    ...wrapTitle(title).map((line) => ({
+                      type: "div",
+                      props: {
+                        style: { fontFamily: "Strichpunkt Sans Title", fontSize: 40, lineHeight: 1, color: "#171717", whiteSpace: "pre" },
+                        children: line,
+                      },
+                    })),
+                  ],
                 },
-              })),
+              },
             },
           },
           text("dominikhofer.me", { top: 546, fontSize: 20, color: ACCENTS[day] }),
