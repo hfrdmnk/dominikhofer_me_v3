@@ -192,6 +192,27 @@
         }
     }
 
+    /* Dividers written as `---`: a short, centered wave in the link underline style */
+    > hr:not(.post-reply__separator) {
+        margin-block: var(--space-xl);
+        border: none;
+        overflow: visible;
+        line-height: 1;
+        text-align: center;
+
+        &::before {
+            content: "\2003\2003\2003\2003";
+            /* The underline sits below the text box, so lift it to the middle */
+            position: relative;
+            inset-block-end: 0.375em;
+            white-space: pre;
+            text-decoration-line: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: var(--tertiary);
+            text-decoration-thickness: 1px;
+        }
+    }
+
     > .post-reply__separator {
         margin-block: var(--space-xl);
         border: none;
