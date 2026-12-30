@@ -4,7 +4,7 @@
 
 The workflow serializes every production run. Sequoia state is restored from the latest GitHub Actions cache and saved immediately after publication. On the first run or after cache loss, Sequoia's `autoSync` rebuilds state from the Standard Site records in the PDS before scanning. Existing documents are therefore recognized instead of being published again. `sequoia.json` keeps Bluesky limited to new posts from the last seven days.
 
-`scripts/publish-sequoia.sh` owns frontmatter eligibility and state injection. Posts marked `archived: true` or `draft: true` are excluded from Standard Site. The wrapper stops if an archived post still carries the `atUri` of a previously published Standard Site document. It writes each post's `atUri` into the checkout before the build, so pages link their Standard Site document.
+`scripts/publish-sequoia.sh` owns frontmatter eligibility and state injection. Posts marked `archived: true` or `draft: true` are excluded from Standard Site, and posts dated in the future wait until their date has passed, like on the site itself. The wrapper stops if an archived post still carries the `atUri` of a previously published Standard Site document. It writes each post's `atUri` into the checkout before the build, so pages link their Standard Site document.
 
 ## What runs where
 

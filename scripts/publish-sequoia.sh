@@ -70,6 +70,27 @@ frontmatter_value() {
     ' "$1"
 }
 
+# Like the site, reads dates without an offset in Zurich time and holds back future posts.
+# Dates before yesterday are settled without starting Node. If the check fails, the post is held back.
+is_scheduled() {
+    date=$(frontmatter_value "$1" date)
+    if [ -z "$date" ]; then
+        return 1
+    fi
+
+    day=$(printf '%.10s' "$date" | tr -d '-')
+    case "$day" in
+        ""|*[!0-9]*) ;;
+        *) if [ "$day" -lt "$yesterday" ]; then return 1; fi ;;
+    esac
+
+    ! TZ=Europe/Zurich node -e '
+        const value = process.argv[1];
+        const date = new Date(value.length === 10 ? `${value}T00:00:00` : value);
+        process.exit(date <= new Date() ? 0 : 1);
+    ' "$date" < /dev/null
+}
+
 set_frontmatter_at_uri() {
     file=$1
     at_uri=$2
@@ -115,6 +136,7 @@ state_at_uri() {
 }
 
 printf '%s\n' '_index.md' > "$ignore_file"
+yesterday=$(node -p 'new Date(Date.now() - 864e5).toISOString().slice(0, 10).replaceAll("-", "")')
 
 find "$content_dir" -type f \( -name '*.md' -o -name '*.mdx' -o -name '*.qmd' \) |
 while IFS= read -r file; do
@@ -145,7 +167,7 @@ while IFS= read -r file; do
         fi
     fi
 
-    if [ "$archived" = true ] || [ "$draft" = true ]; then
+    if [ "$archived" = true ] || [ "$draft" = true ] || is_scheduled "$file"; then
         printf '%s\n' "${file#"$content_dir"/}"
     else
         printf '%s\n' "$file" >> "$eligible_file"
