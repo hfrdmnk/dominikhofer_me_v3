@@ -27,10 +27,10 @@ This also applies to time management.
 
 ## 2. Adjustments
 
-«Plans are worthless, but planning is everything»\
+“Plans are worthless, but planning is everything”\
 – Dwight D. Eisenhower
 
-Don't overvalue your setup. No plan is perfect. Things change.
+Don’t overvalue your setup. No plan is perfect. Things change.
 
 Adjust along the way.
 
@@ -40,7 +40,7 @@ Adjust along the way.
 
 ## 3. Absolute commitment
 
-Sometimes, flexibility can be a disadvantage. If you limit your options from the start, you'll reduce decision fatigue. Absolute commitment also benefits your reputation – you signalize that something is important to you.
+Sometimes, flexibility can be a disadvantage. If you limit your options from the start, you’ll reduce decision fatigue. Absolute commitment also benefits your reputation – you signalize that something is important to you.
 
 ![One sharp, solid black dot in the center, surrounded by five blurry, light blue dots that fade into the background.](03-absolute-commitment.jpg)
 
@@ -60,7 +60,7 @@ Like the black box in a plane – analyze which thoughts and assumptions led to 
 
 Most technology-related things seem great at first sight. But they oftentimes come with hidden costs, be it money (that has first to be earned) or time.
 
-Don't underestimate this. Only use, what's *really* essential.
+Don’t underestimate this. Only use, what’s *really* essential.
 
 ![Two stars side by side. The left one is solid black and labeled “what it looks like.” The right one is faded, has a notification badge with the number 99 and is labeled “what it really is.”](05-counterproductivity.jpg)
 
@@ -68,9 +68,9 @@ Don't underestimate this. Only use, what's *really* essential.
 
 ## 6. Upside vs downside
 
-Oftentimes you'll be more successful, trying not to do something stupid instead of doing something brilliant. Just avoiding common mistakes can do wonders.
+Oftentimes you’ll be more successful, trying not to do something stupid instead of doing something brilliant. Just avoiding common mistakes can do wonders.
 
-«If you don't do something wrong, the right thing will happen.»
+“If you don’t do something wrong, the right thing will happen.”
 
 ![A rising line chart with a horizontal baseline. The part below the baseline is bold and black, the part above it is faded light blue. On the right, a black arrow points up and a faded arrow points down.](06-upside-vs-downside.jpg)
 
@@ -78,9 +78,9 @@ Oftentimes you'll be more successful, trying not to do something stupid instead 
 
 ## 7. Ovarian lottery
 
-A big % of your current success can't be attributed to your hard work. Instead, it's the result of pure luck.
+A big % of your current success can’t be attributed to your hard work. Instead, it’s the result of pure luck.
 
-Where you were born. When you were born. Which people you've met along the way…
+Where you were born. When you were born. Which people you’ve met along the way…
 
 Above anything else, stay humble and thankful.
 
@@ -90,9 +90,9 @@ Above anything else, stay humble and thankful.
 
 ## 8. Introspection illusion
 
-Don't trust your feeling too much. Interpreting your own emotions is often unreliable. Plus, you're biased.
+Don’t trust your feeling too much. Interpreting your own emotions is often unreliable. Plus, you’re biased.
 
-On the opposite, you're much better at reading other people's emotions and vice versa. This is due to evolution.
+On the opposite, you’re much better at reading other people’s emotions and vice versa. This is due to evolution.
 
 ![Two compasses. The left one, above a brain icon, has a single clear needle. The right one, above a heart icon, has several needles pointing in different directions.](08-introspection-illusion.jpg)
 
@@ -110,9 +110,9 @@ Be like a foreign minister to yourself. Reliable, professional, and not complain
 
 ## 10. 5-second-no
 
-Regarding favors, a strategy called «tit for tat» has proven to be the best for evolutionary reasons:
+Regarding favors, a strategy called “tit for tat” has proven to be the best for evolutionary reasons:
 
-You do person X a favor first – if they return it, you'd be willing to do it again.
+You do person X a favor first – if they return it, you’d be willing to do it again.
 
 Give yourself 5 seconds to make the initial decision.
 
@@ -122,7 +122,7 @@ Give yourself 5 seconds to make the initial decision.
 
 ## 11. Focusing illusion
 
-«Nothing in life is as important as you think it is while you are thinking about it.»\
+“Nothing in life is as important as you think it is while you are thinking about it.”\
 – Daniel Kahneman
 
 To avoid this logical fallacy, zoom out. Look at the bigger picture.
@@ -137,7 +137,7 @@ Is it really *that* important?
 
 We tend to overestimate the happiness-effect for material things but underestimate it for experiences.
 
-This ties in with the focusing illusion (see 11). Most things we buy don't have the effect on our everyday life, that we wish for.
+This ties in with the focusing illusion (see 11). Most things we buy don’t have the effect on our everyday life, that we wish for.
 
 ![On the left, a smartphone displaying a picture of a mountain landscape, with a sad face below. On the right, the same mountain landscape without the phone, with a happy face below.](12-happiness-effect.jpg)
 
@@ -147,9 +147,9 @@ This ties in with the focusing illusion (see 11). Most things we buy don't have 
 
 Above a certain threshold, more money ≠ happier.
 
-If you have a financial buffer («f\*ck-you-money»), other factors apart from money influence your happiness. Be it your job or the people around you.
+If you have a financial buffer (“f\*ck-you-money”), other factors apart from money influence your happiness. Be it your job or the people around you.
 
-Don't think too much about your money.
+Don’t think too much about your money.
 
 ![A chart with money on the horizontal axis and happiness on the vertical axis. The curve rises steeply at first and then flattens out.](13-fuck-you-money.jpg)
 
@@ -157,11 +157,11 @@ Don't think too much about your money.
 
 ## 14. Circle of competence
 
-What lies within it, you master. What doesn't, you don't.
+What lies within it, you master. What doesn’t, you don’t.
 
 Always focus on the first part. Develop a healthy obsession for it.
 
-Every hour that you invest into your circle has 1000x the value of the ones you don't.
+Every hour that you invest into your circle has 1000x the value of the ones you don’t.
 
 ![A circle with “1000×” written inside of it and “1×” written outside of it.](14-circle-of-competence.jpg)
 
@@ -191,9 +191,9 @@ Instead of focusing on the result, focus on the activity itself. And your skills
 
 ## 17. Inner vs. outer scorecard
 
-What other people think about you isn't as important as you think. You can't fully control it anyways.
+What other people think about you isn’t as important as you think. You can’t fully control it anyways.
 
-As long as you can look at yourself in the mirror for what you do, everything is ok. Don't play short term status games.
+As long as you can look at yourself in the mirror for what you do, everything is ok. Don’t play short term status games.
 
 ![A circle with the score “10/10” written inside of it and the score “3/10” written outside of it.](17-inner-vs-outer-scorecard.jpg)
 
@@ -201,19 +201,19 @@ As long as you can look at yourself in the mirror for what you do, everything is
 
 ## 18. End of history illusion
 
-People change over time – yourself included. Personal development is never «finished».
+People change over time – yourself included. Personal development is never “finished”.
 
-One caveat though: you can only influence the change of yourself. So don't expect, that you can affect the character of other people.
+One caveat though: you can only influence the change of yourself. So don’t expect, that you can affect the character of other people.
 
 ![A horizontal timeline with a black dot marking the present. After the dot, the line fades out towards five dashed circles, representing possible future versions of yourself.](18-end-of-history-illusion.jpg)
 
 ---
 
-## 19. The «little» meaning of life
+## 19. The “little” meaning of life
 
 Having goals in life is really important.
 
-You're not guaranteed to reach them – but if you have none, you won't reach anything.
+You’re not guaranteed to reach them – but if you have none, you won’t reach anything.
 
 Setting goals has a positive effect on your life. But be realistic.
 
@@ -225,11 +225,11 @@ Setting goals has a positive effect on your life. But be realistic.
 
 The experiencing me: it focuses on the present moment. One moment only lasts 3 seconds.
 
-The remembering me: it collects the memories, that «survive» the first me.
+The remembering me: it collects the memories, that “survive” the first me.
 
 We tend to overrate the remembering me, but it is really error-prone.
 
-If you want to learn more about these errors, google the «peak-end-rule» and the «duration neglect» 🧠
+If you want to learn more about these errors, google the “peak-end-rule” and the “duration neglect”.
 
 ![A clock on the left and a pair of wide-open eyes with raised eyebrows on the right.](20-the-two-mes.jpg)
 
@@ -239,9 +239,9 @@ If you want to learn more about these errors, google the «peak-end-rule» and t
 
 Humans are concerned with 3 time layers: past, present & future.
 
-Once you have a long-term plan, focus on the now. Don't try to maximize future memories. Maximize your present.
+Once you have a long-term plan, focus on the now. Don’t try to maximize future memories. Maximize your present.
 
-After death, your «memory account» is deleted anyways.
+After death, your “memory account” is deleted anyways.
 
 ![A polaroid-style photo of a sun on the horizon, dated 01/01/2020.](21-experience-over-memory.jpg)
 
@@ -251,7 +251,7 @@ After death, your «memory account» is deleted anyways.
 
 The stories we tell us about ourselves are often wrong. This leads to a distorted self-image.
 
-You'll get the best image of yourself from someone who knows you very well and can be 100% honest. It's always good to know, who you truly are.
+You’ll get the best image of yourself from someone who knows you very well and can be 100% honest. It’s always good to know, who you truly are.
 
 ![A black circle labeled “the story.” next to a black square labeled “the real story.”](22-stories-and-lies.jpg)
 
@@ -259,9 +259,9 @@ You'll get the best image of yourself from someone who knows you very well and c
 
 ## 23. Life and death
 
-Most of us won't die at the peak of life. But even if you've had a few difficult years before death, your life was probably still good.
+Most of us won’t die at the peak of life. But even if you’ve had a few difficult years before death, your life was probably still good.
 
-It's better to live a good life than to die a good death. Thinking about the latter isn't worth it.
+It’s better to live a good life than to die a good death. Thinking about the latter isn’t worth it.
 
 ![A horizontal line that fades out towards the right. Below it are four x marks that get darker the further right they are.](23-life-and-death.jpg)
 
@@ -271,7 +271,7 @@ It's better to live a good life than to die a good death. Thinking about the lat
 
 Sometimes you end up in a vortex of self-pity. You should definitely fight against this. Because complaining all the time is counterproductive. It only makes your situation worse.
 
-«If you find yourself in a hole, stop digging.»
+“If you find yourself in a hole, stop digging.”
 
 ![A small dot standing at the edge of a deep, black, funnel-shaped hole.](24-self-pity.jpg)
 
@@ -316,7 +316,7 @@ But – only if you have to defend them, if you must stand firm, your circle of 
 
 As already stated, the things inside your circle of dignity are non-negotiable.
 
-This also means that you wouldn't give them up, no matter how much money is offered to you. They don't have a price.
+This also means that you wouldn’t give them up, no matter how much money is offered to you. They don’t have a price.
 
 ![A circle with a crossed-out dollar sign inside of it and a regular dollar sign outside of it.](28-circle-of-dignity-pt-iii.jpg)
 
@@ -326,9 +326,9 @@ This also means that you wouldn't give them up, no matter how much money is offe
 
 90% of all your concerns are superfluous.
 
-Ask yourself: «What is actually in my control?»
+Ask yourself: “What is actually in my control?”
 
-You don't have to worry about things that aren't in your control – you can't influence them anyway.
+You don’t have to worry about things that aren’t in your control – you can’t influence them anyway.
 
 Focus on your priorities instead.
 
@@ -340,9 +340,9 @@ Focus on your priorities instead.
 
 We tend to have opinions about everything. And we form them quickly.
 
-That's not bad per se but falls short for complex topics.
+That’s not bad per se but falls short for complex topics.
 
-Create a mental «too complicated»-bucket. Put questions in there for which you don't need to have an opinion.
+Create a mental “too complicated”-bucket. Put questions in there for which you don’t need to have an opinion.
 
 ![A bunch of question marks falling into a black bucket labeled “too complicated.”](30-opinions.jpg)
 
@@ -355,9 +355,7 @@ Create a mental «too complicated»-bucket. Put questions in there for which you
 1. Accept that fate exists.
 2. Everything is ephemeral.
 3. The positive outweighs the negative.
-4. The only thing that can't be taken away from you are your thoughts.
-
-If you want to learn more about this kind of philosophy, I highly recommend following @dailystoic or @TheStoicEmperor 🧠
+4. The only thing that can’t be taken away from you are your thoughts.
 
 ![A wall made of five bricks, three at the bottom and two on top.](31-the-mental-fortress.jpg)
 
@@ -367,7 +365,7 @@ If you want to learn more about this kind of philosophy, I highly recommend foll
 
 To feel envy is one of the biggest sources of unhappiness. You feel it most towards people, who are similar to you (age, job, lifestyle, …).
 
-A possible solution: don't compare yourself to others. Neither on social media nor in real life.
+A possible solution: don’t compare yourself to others. Neither on social media nor in real life.
 
 ![A heart icon with the number 377 below it and a speech bubble icon with the number 38 below it, like on a social media post.](32-envy.jpg)
 
@@ -375,9 +373,9 @@ A possible solution: don't compare yourself to others. Neither on social media n
 
 ## 33. Prevention
 
-No matter what life throws at you – it's always easier to prevent something rather than solve it later.
+No matter what life throws at you – it’s always easier to prevent something rather than solve it later.
 
-Although success through prevention is invisible to the outsider and thus doesn't get the same recognition – it's the better choice.
+Although success through prevention is invisible to the outsider and thus doesn’t get the same recognition – it’s the better choice.
 
 ![A black dot with an arrow pointing to a black triangle. From the triangle, a faded arrow points on to a faded dot.](33-prevention.jpg)
 
@@ -387,7 +385,7 @@ Although success through prevention is invisible to the outsider and thus doesn'
 
 A big % of people around the globe suffer from wars, illnesses, or other things. A very depressing thought.
 
-The harsh truth: you yourself can't do much about it. Apart from donating money to charities. The rest isn't in your control.
+The harsh truth: you yourself can’t do much about it. Apart from donating money to charities. The rest isn’t in your control.
 
 ![A triangular warning sign with a sad face inside of it.](34-state-of-the-world.jpg)
 
@@ -407,9 +405,9 @@ Be especially careful with the consumption of information. Like you would be wit
 
 ## 36. Reading wrong
 
-If you're an avid reader, you're probably reading wrong. Talking about reading too many or the wrong books.
+If you’re an avid reader, you’re probably reading wrong. Talking about reading too many or the wrong books.
 
-When it comes to books, quality beats quantity. If you've read a good book in the past, read it again. You'll remember more.
+When it comes to books, quality beats quantity. If you’ve read a good book in the past, read it again. You’ll remember more.
 
 ![A row of tightly packed black bars in different heights and widths, looking like books on a shelf.](36-reading-wrong.jpg)
 
@@ -427,7 +425,7 @@ This can be especially dangerous for ideologies. Avoid them. They just narrow yo
 
 ## 38. Mental subtraction
 
-Instead of thinking about the things you don't own or can't do, imagine how life would be without the things you do have/can do.
+Instead of thinking about the things you don’t own or can’t do, imagine how life would be without the things you do have/can do.
 
 Imagine how it would feel to not be able to see. To hear. To not have your family/friends/partner.
 
@@ -439,7 +437,7 @@ Imagine how it would feel to not be able to see. To hear. To not have your famil
 
 Thinking about and planning something is great in the beginning. But it only takes you so far.
 
-By actually doing things, you have a risk to fail. But you'll also gain experience. And that's all that matters. In every aspect of life.
+By actually doing things, you have a risk to fail. But you’ll also gain experience. And that’s all that matters. In every aspect of life.
 
 ![Two flashlights. The left one has a short, narrow beam. The right one has a huge beam that reaches the edge of the image.](39-thinking-vs-doing.jpg)
 
@@ -455,7 +453,7 @@ A tip to train this behavior: read more fiction. And try to empathize with the c
 
 ---
 
-## 41. «Changing the world» pt. I
+## 41. “Changing the world” pt. I
 
 Big changes in history have a random part in them. This means that the people behind them were mostly just in the right place at the right time.
 
@@ -465,7 +463,7 @@ You should worship them just as little as you hope to become one yourself.
 
 ---
 
-## 42. «Changing the world» pt. II
+## 42. “Changing the world” pt. II
 
 Most scientific/economic/… breakthroughs are person-independent. They are a product of the circumstances they were created in.
 
@@ -477,9 +475,9 @@ The only place where you really are irreplaceable is your personal life, your en
 
 ## 43. Just-world fallacy
 
-The world isn't fair. In order to live a good life, you have to just accept that.
+The world isn’t fair. In order to live a good life, you have to just accept that.
 
-Fate's strokes happen, no matter if you're a good or a bad person. Accept your failures stoically. But also your successes.
+Fate’s strokes happen, no matter if you’re a good or a bad person. Accept your failures stoically. But also your successes.
 
 ![A big “not equal” sign.](43-just-world-fallacy.jpg)
 
@@ -489,9 +487,9 @@ Fate's strokes happen, no matter if you're a good or a bad person. Accept your f
 
 Many people try to imitate their role models by behaving just like them.
 
-Unfortunately, this is a very bad way to try to replicate their success. Because it's difficult to understand, what really makes them successful.
+Unfortunately, this is a very bad way to try to replicate their success. Because it’s difficult to understand, what really makes them successful.
 
-Don't try it either.
+Don’t try it either.
 
 ![Two overlapping squares, like a copy icon, with a sad face below.](44-cargo-cult.jpg)
 
@@ -499,7 +497,7 @@ Don't try it either.
 
 ## 45. Specialization
 
-Until 10'000 years ago, humans had to be generalists. Today, however, we live in a world of specialists.
+Until 10’000 years ago, humans had to be generalists. Today, however, we live in a world of specialists.
 
 In order to make a good career, you need to find your niche. And then niche down even further. Try to become the best at what you do.
 
@@ -509,9 +507,9 @@ In order to make a good career, you need to find your niche. And then niche down
 
 ## 46. Arms race
 
-If you find yourself in a position, where you constantly have to exceed yourself just to keep up with others, you're trapped in an arms race. Try to avoid them.
+If you find yourself in a position, where you constantly have to exceed yourself just to keep up with others, you’re trapped in an arms race. Try to avoid them.
 
-Every single step seems to be an improvement. But overall, you're standing still.
+Every single step seems to be an improvement. But overall, you’re standing still.
 
 ![Seven tall, narrow spikes next to each other. All of them reach exactly the same height, marked by a dashed line.](46-arms-race.jpg)
 
@@ -521,7 +519,7 @@ Every single step seems to be an improvement. But overall, you're standing still
 
 Outsiders have some benefits – like generally a more critical view of established systems or more unconventional ideas.
 
-It's good to have some of them in your circle. But don't try to be one yourself. Be the connection.
+It’s good to have some of them in your circle. But don’t try to be one yourself. Be the connection.
 
 ![A black dot and a light blue dot further away, connected by an arrow that points in both directions.](47-outsiders.jpg)
 
@@ -531,7 +529,7 @@ It's good to have some of them in your circle. But don't try to be one yourself.
 
 We tend to make important decisions too early. Without trying out enough options.
 
-Especially when you're young, you should increase your “sample size”. This is the only way to find out, what you really like – without settling too soon.
+Especially when you’re young, you should increase your “sample size”. This is the only way to find out, what you really like – without settling too soon.
 
 ![A big circle containing six black dots. Many light blue dots are scattered outside of it.](48-sampling.jpg)
 
@@ -543,13 +541,13 @@ High expectations are a big source of unhappiness. Differentiate them from your 
 
 Then, rank your expectations on a scale from 0 → 10. Now, subtract two points.
 
-This way, you're managing your expectations more consciously.
+This way, you’re managing your expectations more consciously.
 
 ![A vertical scale from 0 to 10. A faded marker sits at around 8, a black marker sits two points lower at around 6.](49-expectations.jpg)
 
 ---
 
-## 50. Sturgeon's law
+## 50. Sturgeon’s law
 
 “Ninety percent of everything is crap.”\
 – Theodore Sturgeon
@@ -564,7 +562,7 @@ Try to differentiate between ideas and good ideas, investments and good investme
 
 ## 51. Ego
 
-It sounds harsh, but you aren't as important as you think you are. That's why you should always stay humble.
+It sounds harsh, but you aren’t as important as you think you are. That’s why you should always stay humble.
 
 Not letting your ego dictate your actions and thoughts is one of the most important measures to live a good life.
 
