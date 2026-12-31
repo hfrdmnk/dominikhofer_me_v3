@@ -121,6 +121,9 @@ builder.setObjectDispatcher(Article, "/ap/posts/{slug}", async (ctx, { slug }) =
 
 builder
   .setInboxListeners("/users/{identifier}/inbox", "/inbox")
+  // Mastodon delivers replies to the shared inbox, and many servers only show their
+  // accounts and keys to signed requests.
+  .setSharedKeyDispatcher(() => ({ identifier: BLOG_IDENTIFIER }))
   .on(Follow, async (ctx, follow) => {
     if (follow.id == null || follow.objectId == null) return;
     const parsed = ctx.parseUri(follow.objectId);
@@ -153,16 +156,20 @@ builder
   .on(Create, async (ctx, create) => {
     const note = await create.getObject(ctx);
     if (!(note instanceof Note) || note.id == null || note.replyTargetId == null) return;
+    // Followers-only replies and direct messages stay off the site.
+    if (![...note.toIds, ...note.ccIds].some((id) => id.href === PUBLIC_COLLECTION.href)) return;
     const parsed = ctx.parseUri(note.replyTargetId);
-    if (parsed?.type !== "object" || parsed.class !== Article) return;
-    const slug = parsed.values.slug;
-    if (!(await getFederatedPost(slug))) return;
+    const parent = await ctx.data.store.getComment(note.replyTargetId.href);
+    const slug =
+      parent?.postSlug ?? (parsed?.type === "object" && parsed.class === Article ? parsed.values.slug : undefined);
+    if (!slug || !(await getFederatedPost(slug))) return;
     const author = await create.getActor(ctx);
     if (author?.id == null || author.id.href !== create.actorId?.href) return;
     const icon = await author.getIcon(ctx);
     await ctx.data.store.saveComment({
       id: note.id.href,
       postSlug: slug,
+      parentId: parent?.id ?? null,
       authorId: author.id.href,
       authorName: author.name?.toString() || author.preferredUsername?.toString() || author.id.host,
       authorUrl: (author.url instanceof URL ? author.url : author.id).href,

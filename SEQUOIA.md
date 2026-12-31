@@ -19,7 +19,7 @@ Bookhive, Semble, the newsletter archive and the race art are fetched at build t
 
 ## Fediverse
 
-The blog is the fediverse account `@blog@dominikhofer.me`. Following it delivers each new post as an Article with title, description and link. Replies to those posts appear below the post right away, sanitized to text formatting and links. Archived, feed-only and external posts are not published.
+The blog is the fediverse account `@blog@dominikhofer.me`. Following it delivers each new post as an Article with title, description and link. Public replies to those posts, and answers to them that mention the blog, appear below the post right away as threads, sanitized to text formatting and links. Archived, feed-only and external posts are not published.
 
 After each deploy, the workflow calls `POST /ap/sync`. It compares `/ap/posts.json` with the posts already announced and sends `Create`, `Update` or `Delete` to followers. The first sync records the existing posts without sending anything, and so do later syncs for posts older than seven days.
 

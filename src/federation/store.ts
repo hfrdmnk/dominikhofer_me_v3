@@ -10,6 +10,8 @@ export interface Follower {
 export interface Comment {
   id: string;
   postSlug: string;
+  /** The reply that this one answers, or null when it answers the post itself. */
+  parentId: string | null;
   authorId: string;
   authorName: string;
   authorUrl: string;
@@ -122,8 +124,8 @@ export class Store {
   async saveComment(comment: Comment): Promise<void> {
     await this.sql
       .prepare(
-        `INSERT INTO comments (id, post_slug, author_id, author_name, author_url, author_handle, author_avatar, content, url, published_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO comments (id, post_slug, parent_id, author_id, author_name, author_url, author_handle, author_avatar, content, url, published_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (id) DO UPDATE SET author_name = excluded.author_name, author_url = excluded.author_url,
            author_handle = excluded.author_handle, author_avatar = excluded.author_avatar,
            content = excluded.content, url = excluded.url`,
@@ -131,6 +133,7 @@ export class Store {
       .bind(
         comment.id,
         comment.postSlug,
+        comment.parentId,
         comment.authorId,
         comment.authorName,
         comment.authorUrl,
@@ -166,6 +169,7 @@ type CommentRow = Record<string, string | null>;
 const toComment = (row: CommentRow): Comment => ({
   id: row.id!,
   postSlug: row.post_slug!,
+  parentId: row.parent_id,
   authorId: row.author_id!,
   authorName: row.author_name!,
   authorUrl: row.author_url!,
