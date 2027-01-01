@@ -13,11 +13,8 @@
       "automerge": true
     },
     {
-      "description": [
-        "sequoia-cli posts to Bluesky and the PDS, which CI cannot check",
-        "node is also pinned with a checksum in .agents/setup, which needs the same update"
-      ],
-      "matchDepNames": ["sequoia-cli", "node"],
+      "description": "sequoia-cli posts to Bluesky and the PDS, which CI cannot check",
+      "matchPackageNames": ["sequoia-cli"],
       "groupName": null,
       "automerge": false
     }
