@@ -32,7 +32,7 @@ export default defineConfig({
   },
   env: {
     schema: {
-      // Authorizes the deploy workflow's POST /ap/sync.
+      // Authorizes the deploy script's POST /ap/sync.
       FEDIFY_SYNC_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },

@@ -8,7 +8,7 @@ export const prerender = false;
 
 const digest = (text: string) => createHash("sha256").update(text).digest();
 
-/** Called by the deploy workflow after a deploy to announce new and changed posts. */
+/** Called by scripts/workers-deploy.sh after a deploy to announce new and changed posts. */
 export const POST: APIRoute = async ({ request }) => {
   const given = request.headers.get("Authorization") ?? "";
   if (

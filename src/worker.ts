@@ -20,9 +20,6 @@ const PREFLIGHT_HEADERS = {
 
 const SCROBBLE_CRON = "*/5 * * * *";
 
-const DEPLOY_WORKFLOW_DISPATCH =
-  "https://api.github.com/repos/hfrdmnk/dominikhofer_me_v3/actions/workflows/deploy.yml/dispatches";
-
 export default {
   fetch(request, env, context) {
     if (SOCIALSPEC_FILES.has(new URL(request.url).pathname)) {
@@ -47,25 +44,16 @@ export default {
       }
     }
   },
-  // Scrobbles Spotify on one cron in wrangler.jsonc. On the other, starts the deploy
-  // workflow, which rebuilds the site. GitHub's own schedule trigger runs late or not at all under load.
+  // Scrobbles Spotify on one cron in wrangler.jsonc. On the other, starts a Workers Builds
+  // build of main, which rebuilds the site.
   async scheduled(controller, env) {
     if (controller.cron === SCROBBLE_CRON) return scrobble(env as Env & ScrobblerEnv);
     await getKvStore().deleteExpired();
-    const { GITHUB_DEPLOY_TOKEN } = env as Env & { GITHUB_DEPLOY_TOKEN?: string };
-    if (!GITHUB_DEPLOY_TOKEN) throw new Error("GITHUB_DEPLOY_TOKEN is not set");
-    const response = await fetch(DEPLOY_WORKFLOW_DISPATCH, {
-      method: "POST",
-      headers: {
-        Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${GITHUB_DEPLOY_TOKEN}`,
-        "User-Agent": "dominikhofer-me",
-        "X-GitHub-Api-Version": "2022-11-28",
-      },
-      body: JSON.stringify({ ref: "main" }),
-    });
+    const { DEPLOY_HOOK_URL } = env as Env & { DEPLOY_HOOK_URL?: string };
+    if (!DEPLOY_HOOK_URL) throw new Error("DEPLOY_HOOK_URL is not set");
+    const response = await fetch(DEPLOY_HOOK_URL, { method: "POST" });
     if (!response.ok) {
-      throw new Error(`Deploy dispatch failed: ${response.status} ${await response.text()}`);
+      throw new Error(`Deploy hook failed: ${response.status} ${await response.text()}`);
     }
   },
 } satisfies ExportedHandler<Env>;

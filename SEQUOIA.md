@@ -1,8 +1,10 @@
 # Publishing and deployment
 
-`.github/workflows/deploy.yml` owns production publishing and deployment. It runs for pushes to `main`, manual dispatches, and once every two hours. The workflow runs the tests, publishes with Sequoia, builds the site with Astro, deploys it to Cloudflare Workers, applies database migrations, and announces new posts to fediverse followers.
+Cloudflare Workers Builds owns production publishing and deployment. It builds every push, and the Worker's cron calls a deploy hook for `main` every two hours. The build command, `scripts/workers-build.sh`, runs the tests, publishes to Standard Site with Sequoia on `main`, and builds the site with Astro. The deploy command, `scripts/workers-deploy.sh`, runs only for `main`: it deploys the Worker, applies database migrations, and announces new posts to fediverse followers and on Bluesky. It skips everything if `main` has a newer commit, because builds can overlap. Other branches upload a preview version instead.
 
-The workflow serializes every production run. Sequoia state is restored from the latest GitHub Actions cache and saved immediately after publication. On the first run or after cache loss, Sequoia's `autoSync` rebuilds state from the Standard Site records in the PDS before scanning. Existing documents are therefore recognized instead of being published again. `sequoia.json` keeps Bluesky limited to new posts from the last seven days.
+Sequoia state lives in `node_modules/.astro/sequoia`, which Workers Builds caches between builds together with Astro's resized images. On the first run or after cache loss, Sequoia's `autoSync` rebuilds state from the Standard Site records in the PDS before scanning. Existing documents are therefore recognized instead of being published again.
+
+Sequoia runs twice, so that no Bluesky post links a page that is not live yet. Before the build, `scripts/publish-sequoia.sh` only publishes Standard Site documents. After the deploy, `scripts/publish-sequoia.sh --bluesky` waits until the page of each new post loads, then posts it. A post is new if it is from the last seven days (`maxAgeDays` in `sequoia.json`) and its document in the PDS has no `bskyPostRef`. If a page does not load within about a minute, the deploy command fails and the next build tries again.
 
 `scripts/publish-sequoia.sh` owns frontmatter eligibility and state injection. Posts marked `archived: true` or `draft: true` are excluded from Standard Site, and posts dated in the future wait until their date has passed, like on the site itself. The wrapper stops if an archived post still carries the `atUri` of a previously published Standard Site document. It writes each post's `atUri` into the checkout before the build, so pages link their Standard Site document.
 
@@ -21,7 +23,7 @@ Bookhive, Semble, the newsletter archive and the race art are fetched at build t
 
 The blog is the fediverse account `@blog@dominikhofer.me`. Following it delivers each new post as an Article with title, description and link. Public replies to those posts, and answers to them that mention the blog, appear below the post right away as threads, sanitized to text formatting and links. Archived, feed-only and external posts are not published.
 
-After each deploy, the workflow calls `POST /ap/sync`. It compares `/ap/posts.json` with the posts already announced and sends `Create`, `Update` or `Delete` to followers. The first sync records the existing posts without sending anything, and so do later syncs for posts older than seven days.
+After each deploy, the deploy command calls `POST /ap/sync`. It compares `/ap/posts.json` with the posts already announced and sends `Create`, `Update` or `Delete` to followers. The first sync records the existing posts without sending anything, and so do later syncs for posts older than seven days.
 
 Fedify keeps its state in Cloudflare: D1 (`DB`) for followers, keys, announced posts and replies, KV (`FEDIFY_KV`) for its cache, and a queue (`FEDIFY_QUEUE`) for outgoing deliveries, which the Worker's `queue()` handler sends.
 
@@ -37,20 +39,24 @@ The Spotify refresh token and the PDS session are stored in D1, in the same keyâ
 
 ## Setup
 
-1. Create a Cloudflare API token with the *Edit Cloudflare Workers* template, plus *D1: Edit* and *Queues: Edit*.
-2. Add these repository Actions secrets:
+1. In the Worker's *Settings* > *Build*, connect this repository with production branch `main`, then set:
 
    ```text
-   ATP_APP_PASSWORD
-   CLOUDFLARE_API_TOKEN
-   CLOUDFLARE_ACCOUNT_ID
-   FEDIFY_SYNC_TOKEN      # any long random string, e.g. `openssl rand -hex 32`
+   Build command:      ./scripts/workers-build.sh
+   Deploy command:     ./scripts/workers-deploy.sh
+   Preview command:    pnpm exec wrangler versions upload
+   Build cache:        enabled
+   Build secrets:      ATP_APP_PASSWORD, FEDIFY_SYNC_TOKEN
    ```
 
-3. Add the Worker's secrets once:
+   `FEDIFY_SYNC_TOKEN` is any long random string, such as `openssl rand -hex 32`.
+2. Check in *My Profile* > *API Tokens* that the build's API token has *D1: Edit* and *Queues: Edit*.
+3. Create a deploy hook for `main` in *Settings* > *Build* > *Deploy Hooks*.
+4. Add the Worker's secrets once:
 
    ```sh
-   pnpm exec wrangler secret put FEDIFY_SYNC_TOKEN   # the same value as the GitHub secret
+   pnpm exec wrangler secret put FEDIFY_SYNC_TOKEN   # the same value as the build secret
+   pnpm exec wrangler secret put DEPLOY_HOOK_URL     # the deploy hook's URL
    pnpm exec wrangler secret put ATP_APP_PASSWORD    # an app password for the scrobbler
    ```
 
@@ -62,7 +68,7 @@ The Spotify refresh token and the PDS session are stored in D1, in the same keyâ
    SPOTIFY_CLIENT_ID=â€¦ SPOTIFY_CLIENT_SECRET=â€¦ node scripts/spotify-login.mjs
    ```
 
-4. Run the workflow. The first deploy creates the D1 database, the KV namespace and the queue, and serves the site on `dominikhofer-me.<account>.workers.dev`. Attach `dominikhofer.me` as a custom domain in the Worker's settings (*Domains & Routes*); the domain must not have other DNS records for the same name. Publishing to Sequoia and the fediverse only runs on `main`.
+5. Push to `main`. The first deploy creates the D1 database, the KV namespace and the queue, and serves the site on `dominikhofer-me.<account>.workers.dev`. Attach `dominikhofer.me` as a custom domain in the Worker's settings (*Domains & Routes*); the domain must not have other DNS records for the same name. Publishing to Sequoia and the fediverse only runs on `main`.
 
 Cloudflare's Bot Fight Mode and managed challenges can block fediverse servers, which cannot solve challenges. If they are on, add a WAF skip rule for requests whose `Accept` or `Content-Type` header contains `application/activity+json` or `application/ld+json`.
 
