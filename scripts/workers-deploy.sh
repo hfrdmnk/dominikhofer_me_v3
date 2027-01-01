@@ -5,8 +5,10 @@ set -eu
 cd "$(dirname -- "$0")/.."
 
 # Builds can overlap, so an older one could replace a newer deploy and take new posts offline.
+# Cloudflare leaves WORKERS_CI_COMMIT_SHA empty in builds that a deploy hook starts.
+current=$(git rev-parse HEAD)
 latest=$(git ls-remote https://github.com/hfrdmnk/dominikhofer_me_v3 refs/heads/main)
-if [ "${latest%%[!0-9a-f]*}" != "$WORKERS_CI_COMMIT_SHA" ]; then
+if [ "${latest%%[!0-9a-f]*}" != "$current" ]; then
     echo "Skipping the deploy: main has a newer commit, which has its own build."
     exit
 fi
