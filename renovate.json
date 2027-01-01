@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "group:allNonMajor",
+    "schedule:weekly",
+    "security:minimumReleaseAgeNpm"
+  ],
+  "packageRules": [
+    {
+      "description": "Merge minor and patch updates once CI passes",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": [
+        "sequoia-cli posts to Bluesky and the PDS, which CI cannot check",
+        "node is also pinned with a checksum in .agents/setup, which needs the same update"
+      ],
+      "matchDepNames": ["sequoia-cli", "node"],
+      "groupName": null,
+      "automerge": false
+    }
+  ]
+}
