@@ -1,0 +1,98 @@
+---
+import PageTitle from "../components/PageTitle.astro";
+import { getContextData } from "../federation";
+import { BLOG_IDENTIFIER } from "../federation/constants";
+import { getFederatedPosts } from "../federation/posts";
+import { isSignedIn } from "../lib/access";
+import { clockTime, formatDate } from "../lib/dates";
+import { SITE } from "../site";
+import "../styles/main.css";
+import "../styles/components/dashboard.css";
+
+export const prerender = false;
+
+// The private dashboard (see SEQUOIA.md).
+if (!(await isSignedIn(Astro.request))) return new Response("Forbidden", { status: 403 });
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const { store } = getContextData();
+const [followers, latest, posts] = await Promise.all([store.getFollowers(), store.getActivity(100), getFederatedPosts()]);
+// Your own replies and boosts are not news to you.
+const activity = latest.filter(({ type, actorId }) => type === "follow" || actorId !== SITE.mastodon.actorId);
+const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
+const verbs = { follow: "followed you", like: "liked", boost: "boosted", reply: "replied to" };
+
+/** Opens a reply in your own Mastodon account, where you can answer it. */
+const answerUrl = (id: string) => {
+  const url = new URL("/authorize_interaction", SITE.mastodon.profile);
+  url.searchParams.set("uri", id);
+  return url.href;
+};
+/** Loads an avatar through this site, so that its server learns nothing about you. */
+const avatarUrl = (url: string) => `/fediverse/avatar?${new URLSearchParams({ url })}`;
+const newTab = { target: "_blank", rel: "noopener noreferrer" };
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{`Fediverse | ${SITE.title}`}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="preload" href="/fonts/StrichpunktSansV.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <main class="dashboard">
+    <PageTitle title="Fediverse" kicker={`@${BLOG_IDENTIFIER}@${new URL(SITE.url).host}`} />
+
+    <section class="dashboard__section" aria-labelledby="followers">
+      <h2 class="dashboard__heading" id="followers">{followers.length === 1 ? "1 follower" : `${followers.length} followers`}</h2>
+      {followers.length > 0 && (
+        <ul class="dashboard__followers">
+          {followers.toReversed().map(({ actorId, name, url, handle, avatar }) => (
+            <li>
+              <a class="account" href={url ?? actorId} {...newTab}>
+                <span class="account__avatar">{avatar && <img src={avatarUrl(avatar)} alt="" loading="lazy">}</span>
+                <span class="account__text">
+                  <span class="account__name">{name ?? new URL(actorId).host}</span>
+                  <span class="account__handle">{handle ?? actorId}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section class="dashboard__section" aria-labelledby="activity">
+      <h2 class="dashboard__heading" id="activity">Latest activity</h2>
+      {activity.length === 0 && <p class="dashboard__empty">Follows, likes, boosts and replies will show up here.</p>}
+      <ol class="dashboard__activity">
+        {activity.map(({ type, createdAt, name, url, handle, avatar, postSlug, replyId, replyUrl, content }) => {
+          const date = new Date(createdAt);
+          const post = postSlug ? postsBySlug.get(postSlug) : undefined;
+          const time = <time datetime={date.toISOString()}>{formatDate(date, "short")}, {clockTime(date)}</time>;
+          return (
+            <li class="event">
+              <span class="account__avatar">{avatar && <img src={avatarUrl(avatar)} alt="" loading="lazy">}</span>
+              <div class="event__body">
+                <p class="event__summary">
+                  <a href={url} title={handle ?? undefined} {...newTab}>{name}</a> {verbs[type]}{" "}
+                  {post ? <a href={post.url} {...newTab}>{post.title}</a> : postSlug}
+                </p>
+                {content && <div class="event__content" set:html={content} />}
+                <p class="event__meta">
+                  {replyUrl ? <a href={replyUrl} {...newTab}>{time}</a> : time}
+                  {replyId && <a href={answerUrl(replyId)} {...newTab}>Answer on Mastodon</a>}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

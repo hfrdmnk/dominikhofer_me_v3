@@ -15,7 +15,8 @@ Every page is prebuilt into `.cloudflare/output` and served as a static asset. T
 - the last played track in the top bar and navigation, a server island cached for 60 seconds that reads the newest teal.fm play from the PDS,
 - the Spotify scrobbler, every 5 minutes,
 - replies below posts, a server island that merges fediverse replies from D1 with live Bluesky replies,
-- the fediverse endpoints: `/.well-known/webfinger`, `/users/blog`, `/inbox`, `/ap/posts/{slug}` and `/ap/sync`.
+- the fediverse endpoints: `/.well-known/webfinger`, `/users/blog`, `/inbox`, `/ap/posts/{slug}` and `/ap/sync`,
+- the private dashboard at `/fediverse`.
 
 Bookhive, Semble, the newsletter archive and the race art are fetched at build time. The two-hourly rebuild keeps them current.
 
@@ -26,6 +27,12 @@ The blog is the fediverse account `@blog@dominikhofer.me`. Following it delivers
 After each deploy, the deploy command calls `POST /ap/sync`. It compares `/ap/posts.json` with the posts already announced and sends `Create`, `Update` or `Delete` to followers. The first sync records the existing posts without sending anything, and so do later syncs for posts older than seven days.
 
 Fedify keeps its state in Cloudflare: D1 (`DB`) for followers, keys, announced posts and replies, KV (`FEDIFY_KV`) for its cache, and a queue (`FEDIFY_QUEUE`) for outgoing deliveries, which the Worker's `queue()` handler sends.
+
+## Dashboard
+
+`https://fediverse.dominikhofer.me/fediverse` lists the blog's followers and the latest 100 follows, likes, boosts and replies. It is private: Cloudflare Access asks for a login, and `src/pages/fediverse.astro` checks the token that Access adds to each request, so the page stays closed on the Worker's other hostnames and until Access is set up. `pnpm dev` shows it at `/fediverse` without a login.
+
+Avatars load through `/fediverse/avatar`, so that the servers of other accounts see Cloudflare instead of your browser. Likes and boosts are stored from the deploy that added the dashboard on. The two-hourly cron refreshes the names and avatars of ten random followers.
 
 ## Bluesky replies
 
@@ -72,6 +79,14 @@ The Spotify refresh token and the PDS session are stored in D1, in the same keyâ
 
 5. In a new Cloudflare account, create the database with `pnpm exec cf d1 create --name dominikhofer-me`, then put its ID in `cloudflare.config.ts` and the `db:migrate` script.
 6. Push to `main`. The first deploy creates the KV namespace and the queue, and serves the site on `dominikhofer-me.<account>.workers.dev`. Attach `dominikhofer.me` as a custom domain in the Worker's settings (*Domains & Routes*); the domain must not have other DNS records for the same name. Publishing to Sequoia and the fediverse only runs on `main`.
+7. For the dashboard, go to *Zero Trust* > *Access controls* > *Applications* and create a *Self-hosted and private* application with the public hostname `fediverse.dominikhofer.me`, no path, and a policy that allows only your email address. Store its *Application Audience (AUD) Tag* and your team domain as Worker secrets:
+
+   ```sh
+   pnpm exec cf workers secrets update ACCESS_AUD --worker dominikhofer-me --type secret_text
+   pnpm exec cf workers secrets update ACCESS_TEAM_DOMAIN --worker dominikhofer-me --type secret_text   # https://<team>.cloudflareaccess.com, without a trailing slash
+   ```
+
+   Then attach `fediverse.dominikhofer.me` as a custom domain like in step 6, and add a redirect rule from `https://fediverse.dominikhofer.me/` to `https://fediverse.dominikhofer.me/fediverse`. The rule lives in Cloudflare because running the Worker for `/` would count every visit to the public home page against its request limit.
 
 Cloudflare's Bot Fight Mode and managed challenges can block fediverse servers, which cannot solve challenges. If they are on, add a WAF skip rule for requests whose `Accept` or `Content-Type` header contains `application/activity+json` or `application/ld+json`.
 

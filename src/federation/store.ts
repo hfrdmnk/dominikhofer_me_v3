@@ -1,10 +1,43 @@
 import { exportJwk, importJwk } from "@fedify/fedify";
 import type { Sql } from "./sql";
 
+/** How a fediverse account presents itself. */
+export interface Profile {
+  name: string;
+  url: string;
+  handle: string | null;
+  avatar: string | null;
+}
+
 export interface Follower {
   actorId: string;
   inboxUrl: string;
   sharedInboxUrl: string | null;
+  /** Null, like `url`, until the first refresh of a follower from before profiles were stored. */
+  name: string | null;
+  url: string | null;
+  handle: string | null;
+  avatar: string | null;
+}
+
+export interface Reaction extends Profile {
+  type: "like" | "boost";
+  postSlug: string;
+  actorId: string;
+}
+
+/** Something that happened to the blog, for the private dashboard. */
+export interface Activity extends Profile {
+  type: "follow" | "reply" | Reaction["type"];
+  actorId: string;
+  /** When it arrived. The date that a reply states itself can be made up. */
+  createdAt: string;
+  /** The post that was liked, boosted or replied to. */
+  postSlug: string | null;
+  /** The id, page and content of a reply. */
+  replyId: string | null;
+  replyUrl: string | null;
+  content: string | null;
 }
 
 export interface Comment {
@@ -29,7 +62,7 @@ export interface StoredPost {
   publishedAt: string;
 }
 
-/** Followers, keys, announced posts and replies of the blog actor. */
+/** Followers, keys, announced posts, reactions and replies of the blog actor. */
 export class Store {
   constructor(private readonly sql: Sql) {}
 
@@ -67,10 +100,27 @@ export class Store {
   async addFollower(follower: Follower): Promise<void> {
     await this.sql
       .prepare(
-        `INSERT INTO followers (actor_id, inbox_url, shared_inbox_url) VALUES (?, ?, ?)
-         ON CONFLICT (actor_id) DO UPDATE SET inbox_url = excluded.inbox_url, shared_inbox_url = excluded.shared_inbox_url`,
+        `INSERT INTO followers (actor_id, inbox_url, shared_inbox_url, name, url, handle, avatar) VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (actor_id) DO UPDATE SET inbox_url = excluded.inbox_url, shared_inbox_url = excluded.shared_inbox_url,
+           name = excluded.name, url = excluded.url, handle = excluded.handle, avatar = excluded.avatar`,
       )
-      .bind(follower.actorId, follower.inboxUrl, follower.sharedInboxUrl)
+      .bind(
+        follower.actorId,
+        follower.inboxUrl,
+        follower.sharedInboxUrl,
+        follower.name,
+        follower.url,
+        follower.handle,
+        follower.avatar,
+      )
+      .run();
+  }
+
+  /** Updates a follower's profile, unless the account unfollowed in the meantime. */
+  async saveFollowerProfile(actorId: string, { name, url, handle, avatar }: Profile): Promise<void> {
+    await this.sql
+      .prepare("UPDATE followers SET name = ?, url = ?, handle = ?, avatar = ? WHERE actor_id = ?")
+      .bind(name, url, handle, avatar, actorId)
       .run();
   }
 
@@ -79,19 +129,82 @@ export class Store {
   }
 
   async getFollowers(): Promise<Follower[]> {
+    const { results } = await this.sql.prepare("SELECT * FROM followers ORDER BY created_at").all<Row>();
+    return results.map(toFollower);
+  }
+
+  async getRandomFollowers(limit: number): Promise<Follower[]> {
     const { results } = await this.sql
-      .prepare("SELECT actor_id, inbox_url, shared_inbox_url FROM followers ORDER BY created_at")
-      .all<{ actor_id: string; inbox_url: string; shared_inbox_url: string | null }>();
-    return results.map((row) => ({
-      actorId: row.actor_id,
-      inboxUrl: row.inbox_url,
-      sharedInboxUrl: row.shared_inbox_url,
-    }));
+      .prepare("SELECT * FROM followers ORDER BY random() LIMIT ?")
+      .bind(limit)
+      .all<Row>();
+    return results.map(toFollower);
   }
 
   async countFollowers(): Promise<number> {
     const row = await this.sql.prepare("SELECT COUNT(*) AS count FROM followers").first<{ count: number }>();
     return row?.count ?? 0;
+  }
+
+  async saveReaction(reaction: Reaction): Promise<void> {
+    await this.sql
+      .prepare(
+        `INSERT INTO reactions (type, post_slug, actor_id, name, url, handle, avatar) VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (type, post_slug, actor_id) DO UPDATE SET name = excluded.name, url = excluded.url,
+           handle = excluded.handle, avatar = excluded.avatar`,
+      )
+      .bind(
+        reaction.type,
+        reaction.postSlug,
+        reaction.actorId,
+        reaction.name,
+        reaction.url,
+        reaction.handle,
+        reaction.avatar,
+      )
+      .run();
+  }
+
+  async deleteReaction(type: Reaction["type"], postSlug: string, actorId: string): Promise<void> {
+    await this.sql
+      .prepare("DELETE FROM reactions WHERE type = ? AND post_slug = ? AND actor_id = ?")
+      .bind(type, postSlug, actorId)
+      .run();
+  }
+
+  /** Removes the follow and the reactions of a deleted account. */
+  async removeActor(actorId: string): Promise<void> {
+    await this.removeFollower(actorId);
+    await this.sql.prepare("DELETE FROM reactions WHERE actor_id = ?").bind(actorId).run();
+  }
+
+  /** The latest follows, likes, boosts and replies, newest first. */
+  async getActivity(limit: number): Promise<Activity[]> {
+    const { results } = await this.sql
+      .prepare(
+        `SELECT 'follow' AS type, actor_id, created_at, coalesce(name, actor_id) AS name, coalesce(url, actor_id) AS url, handle, avatar,
+           NULL AS post_slug, NULL AS reply_id, NULL AS reply_url, NULL AS content FROM followers
+         UNION ALL
+         SELECT type, actor_id, created_at, name, url, handle, avatar, post_slug, NULL, NULL, NULL FROM reactions
+         UNION ALL
+         SELECT 'reply', author_id, received_at, author_name, author_url, author_handle, author_avatar, post_slug, id, coalesce(url, id), content FROM comments
+         ORDER BY created_at DESC LIMIT ?`,
+      )
+      .bind(limit)
+      .all<Row>();
+    return results.map((row) => ({
+      type: row.type as Activity["type"],
+      actorId: row.actor_id!,
+      createdAt: row.created_at!,
+      name: row.name!,
+      url: row.url!,
+      handle: row.handle,
+      avatar: row.avatar,
+      postSlug: row.post_slug,
+      replyId: row.reply_id,
+      replyUrl: row.reply_url,
+      content: row.content,
+    }));
   }
 
   async getPosts(): Promise<StoredPost[]> {
@@ -124,8 +237,8 @@ export class Store {
   async saveComment(comment: Comment): Promise<void> {
     await this.sql
       .prepare(
-        `INSERT INTO comments (id, post_slug, parent_id, author_id, author_name, author_url, author_handle, author_avatar, content, url, published_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO comments (id, post_slug, parent_id, author_id, author_name, author_url, author_handle, author_avatar, content, url, published_at, received_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
          ON CONFLICT (id) DO UPDATE SET author_name = excluded.author_name, author_url = excluded.author_url,
            author_handle = excluded.author_handle, author_avatar = excluded.author_avatar,
            content = excluded.content, url = excluded.url`,
@@ -147,7 +260,7 @@ export class Store {
   }
 
   async getComment(id: string): Promise<Comment | undefined> {
-    const row = await this.sql.prepare("SELECT * FROM comments WHERE id = ?").bind(id).first<CommentRow>();
+    const row = await this.sql.prepare("SELECT * FROM comments WHERE id = ?").bind(id).first<Row>();
     return row ? toComment(row) : undefined;
   }
 
@@ -159,14 +272,24 @@ export class Store {
     const { results } = await this.sql
       .prepare("SELECT * FROM comments WHERE post_slug = ? ORDER BY published_at")
       .bind(postSlug)
-      .all<CommentRow>();
+      .all<Row>();
     return results.map(toComment);
   }
 }
 
-type CommentRow = Record<string, string | null>;
+type Row = Record<string, string | null>;
 
-const toComment = (row: CommentRow): Comment => ({
+const toFollower = (row: Row): Follower => ({
+  actorId: row.actor_id!,
+  inboxUrl: row.inbox_url!,
+  sharedInboxUrl: row.shared_inbox_url,
+  name: row.name,
+  url: row.url,
+  handle: row.handle,
+  avatar: row.avatar,
+});
+
+const toComment = (row: Row): Comment => ({
   id: row.id!,
   postSlug: row.post_slug!,
   parentId: row.parent_id,

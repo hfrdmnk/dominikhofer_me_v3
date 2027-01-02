@@ -3,8 +3,10 @@ import { handle } from "@astrojs/cloudflare/handler";
 import type { Message } from "@fedify/fedify";
 import { getLogger } from "@logtape/logtape";
 import { getContextData, getFederation } from "./federation";
+import { refreshFollowers } from "./federation/followers";
 import { getKvStore, getMessageQueue } from "./lib/platform";
 import { scrobble, type ScrobblerEnv } from "./scrobbler";
+import { SITE } from "./site";
 
 const logger = getLogger(["dominikhofer", "federation"]);
 
@@ -45,7 +47,7 @@ export default {
     }
   },
   // Scrobbles Spotify on one cron in cloudflare.config.ts. On the other, starts a Workers Builds
-  // build of main, which rebuilds the site.
+  // build of main, which rebuilds the site, and refreshes follower profiles.
   async scheduled(controller, env) {
     if (controller.cron === SCROBBLE_CRON) return scrobble(env as Env & ScrobblerEnv);
     await getKvStore().deleteExpired();
@@ -55,5 +57,7 @@ export default {
     if (!response.ok) {
       throw new Error(`Deploy hook failed: ${response.status} ${await response.text()}`);
     }
+    const federation = await getFederation();
+    await refreshFollowers(federation.createContext(new URL(SITE.url), getContextData()));
   },
 } satisfies ExportedHandler<Env>;

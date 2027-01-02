@@ -1,0 +1,141 @@
+/* Private fediverse dashboard */
+.dashboard {
+    max-inline-size: calc(var(--measure) + 2 * var(--pad-inline));
+    margin-inline: auto;
+    padding-block: var(--space-2xl);
+    padding-inline: var(--safe-pad-inline-start) var(--safe-pad-inline-end);
+    color: var(--secondary);
+}
+
+/* The fade behind the site's top bar, which this page does not have */
+body:has(> .dashboard)::before {
+    content: none;
+}
+
+.dashboard__section + .dashboard__section {
+    margin-block-start: var(--space-2xl);
+}
+
+.dashboard__heading {
+    margin-block-end: var(--space-md);
+    color: var(--primary);
+    font-size: var(--text-lg);
+}
+
+.dashboard :is(.dashboard__followers, .dashboard__activity) {
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard__followers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-md) var(--space-lg);
+}
+
+.dashboard a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: var(--space-2xs);
+    border-radius: var(--radius);
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* Shows as a plain disc while an avatar is missing or fails to load */
+.account__avatar {
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--surface);
+
+    img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+}
+
+.account__text {
+    display: grid;
+    min-inline-size: 0;
+    line-height: 1.35;
+
+    > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.account__name {
+    color: var(--primary);
+}
+
+.account__handle {
+    color: var(--tertiary);
+    font-size: var(--text-sm);
+}
+
+.event {
+    display: flex;
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+    border-block-start: 1px solid var(--border-light);
+}
+
+.event__body {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.event__summary a,
+.event__content a {
+    color: var(--primary);
+}
+
+.event__content {
+    margin-block-start: var(--space-2xs);
+
+    > * + * {
+        margin-block-start: var(--space-xs);
+    }
+
+    /* Mastodon's shortened links */
+    .invisible {
+        display: none;
+    }
+
+    .ellipsis::after {
+        content: "…";
+    }
+}
+
+.event__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-md);
+    margin-block-start: var(--space-2xs);
+    color: var(--tertiary);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+
+    a:not(:has(time)) {
+        color: var(--secondary);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .account:hover .account__name,
+    .event__body a:hover {
+        text-decoration-line: underline;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+}

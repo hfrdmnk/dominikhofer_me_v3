@@ -1,15 +1,23 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { createFederationBuilder, generateCryptoKeyPair, type Federation, type InboxContext } from "@fedify/fedify";
+import {
+  createFederationBuilder,
+  generateCryptoKeyPair,
+  type Context,
+  type Federation,
+  type InboxContext,
+} from "@fedify/fedify";
 import {
   Accept,
   type Activity,
   type Actor,
+  Announce,
   Article,
   Create,
   Delete,
   Endpoints,
   Follow,
   Image,
+  Like,
   Note,
   Person,
   PUBLIC_COLLECTION,
@@ -21,9 +29,10 @@ import { getDatabase, getKvStore, getMessageQueue } from "../lib/platform";
 import { SITE } from "../site";
 import { toArticle } from "./article";
 import { getFederatedPost, getFederatedPosts } from "./posts";
+import { getProfile, MAX_URL_LENGTH, webUrl } from "./profile";
 import { sanitizeComment } from "./sanitize";
 import { BLOG_IDENTIFIER } from "./constants";
-import { Store } from "./store";
+import { Store, type Reaction } from "./store";
 
 export interface ContextData {
   store: Store;
@@ -121,6 +130,12 @@ builder.setObjectDispatcher(Article, "/ap/posts/{slug}", async (ctx, { slug }) =
   return post ? toArticle(ctx, post) : null;
 });
 
+/** The slug in the ActivityPub id of a post, or undefined for other ids. */
+function getPostSlug(ctx: Context<ContextData>, uri: URL | null): string | undefined {
+  const parsed = ctx.parseUri(uri);
+  return parsed?.type === "object" && parsed.class === Article ? parsed.values.slug : undefined;
+}
+
 /** The account that sent an activity, or undefined when its address leads to another account. */
 async function getSender(ctx: InboxContext<ContextData>, activity: Activity): Promise<(Actor & { id: URL }) | undefined> {
   // Read first, because getActor() replaces the id that Fedify verified with that of the
@@ -129,6 +144,17 @@ async function getSender(ctx: InboxContext<ContextData>, activity: Activity): Pr
   const actor = await activity.getActor(ctx);
   return actor?.id != null && actor.id.href === verifiedId ? (actor as Actor & { id: URL }) : undefined;
 }
+
+const saveReaction =
+  (type: Reaction["type"]) =>
+  async (ctx: InboxContext<ContextData>, activity: Like | Announce): Promise<void> => {
+    const postSlug = getPostSlug(ctx, activity.objectId);
+    if (!postSlug || !(await getFederatedPost(postSlug))) return;
+    const actor = await getSender(ctx, activity);
+    if (!actor) return;
+    await ctx.data.store.saveReaction({ type, postSlug, actorId: actor.id.href, ...(await getProfile(ctx, actor)) });
+    logger.info("New {type} of {slug} by {actor}", { type, slug: postSlug, actor: actor.id.href });
+  };
 
 builder
   .setInboxListeners("/users/{identifier}/inbox", "/inbox")
@@ -145,6 +171,7 @@ builder
       actorId: follower.id.href,
       inboxUrl: follower.inboxId.href,
       sharedInboxUrl: follower.endpoints?.sharedInbox?.href ?? null,
+      ...(await getProfile(ctx, follower)),
     });
     logger.info("New follower: {follower}", { follower: follower.id.href });
     await ctx.sendActivity(
@@ -159,37 +186,44 @@ builder
   })
   .on(Undo, async (ctx, undo) => {
     const object = await undo.getObject(ctx);
-    if (!(object instanceof Follow) || undo.actorId == null) return;
+    if (undo.actorId == null) return;
+    if (object instanceof Like || object instanceof Announce) {
+      const slug = getPostSlug(ctx, object.objectId);
+      if (slug) await ctx.data.store.deleteReaction(object instanceof Like ? "like" : "boost", slug, undo.actorId.href);
+      return;
+    }
+    if (!(object instanceof Follow)) return;
     if (object.objectId?.href !== ctx.getActorUri(BLOG_IDENTIFIER).href) return;
     await ctx.data.store.removeFollower(undo.actorId.href);
     logger.info("Unfollowed by {actor}", { actor: undo.actorId.href });
   })
+  .on(Like, saveReaction("like"))
+  .on(Announce, saveReaction("boost"))
   .on(Create, async (ctx, create) => {
     const note = await create.getObject(ctx);
     if (!(note instanceof Note) || note.id == null || note.replyTargetId == null) return;
     // Followers-only replies and direct messages stay off the site.
     if (![...note.toIds, ...note.ccIds].some((id) => id.href === PUBLIC_COLLECTION.href)) return;
-    const parsed = ctx.parseUri(note.replyTargetId);
     const parent = await ctx.data.store.getComment(note.replyTargetId.href);
-    const slug =
-      parent?.postSlug ?? (parsed?.type === "object" && parsed.class === Article ? parsed.values.slug : undefined);
+    const slug = parent?.postSlug ?? getPostSlug(ctx, note.replyTargetId);
     if (!slug || !(await getFederatedPost(slug))) return;
     const author = await getSender(ctx, create);
     if (!author) return;
     // Nobody can post for another account, or under an address on another server.
     if (note.attributionId?.href !== author.id.href || note.id.origin !== author.id.origin) return;
-    const icon = await author.getIcon(ctx);
+    if (note.id.href.length > MAX_URL_LENGTH) return;
+    const profile = await getProfile(ctx, author);
     await ctx.data.store.saveComment({
       id: note.id.href,
       postSlug: slug,
       parentId: parent?.id ?? null,
       authorId: author.id.href,
-      authorName: author.name?.toString() || author.preferredUsername?.toString() || author.id.host,
-      authorUrl: (author.url instanceof URL ? author.url : author.id).href,
-      authorHandle: author.preferredUsername ? `@${author.preferredUsername}@${author.id.host}` : null,
-      authorAvatar: icon?.url instanceof URL ? icon.url.href : null,
+      authorName: profile.name,
+      authorUrl: profile.url,
+      authorHandle: profile.handle,
+      authorAvatar: profile.avatar,
       content: sanitizeComment(note.content?.toString() ?? ""),
-      url: note.url instanceof URL ? note.url.href : note.id.href,
+      url: webUrl(note.url) ?? note.id.href,
       publishedAt: note.published?.toString() ?? new Date().toISOString(),
     });
     logger.info("New reply to {slug} by {author}", { slug, author: author.id.href });
@@ -202,11 +236,11 @@ builder
     if (existing?.authorId !== update.actorId.href) return;
     const author = await getSender(ctx, update);
     if (!author) return;
-    const icon = await author.getIcon(ctx);
+    const profile = await getProfile(ctx, author);
     await ctx.data.store.saveComment({
       ...existing,
-      authorName: author.name?.toString() || author.preferredUsername?.toString() || existing.authorName,
-      authorAvatar: icon?.url instanceof URL ? icon.url.href : existing.authorAvatar,
+      authorName: profile.name,
+      authorAvatar: profile.avatar,
       content: sanitizeComment(note.content?.toString() ?? ""),
     });
   })
@@ -215,7 +249,7 @@ builder
     if (deletion.actorId == null || objectId == null) return;
     if (objectId.href === deletion.actorId.href) {
       // The account itself was deleted.
-      await ctx.data.store.removeFollower(objectId.href);
+      await ctx.data.store.removeActor(objectId.href);
       return;
     }
     const comment = await ctx.data.store.getComment(objectId.href);

@@ -34,6 +34,9 @@ export default defineConfig({
     schema: {
       // Authorizes the deploy script's POST /ap/sync.
       FEDIFY_SYNC_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+      // The Cloudflare Access application in front of the private dashboard (src/lib/access.ts).
+      ACCESS_TEAM_DOMAIN: envField.string({ context: "server", access: "secret", optional: true }),
+      ACCESS_AUD: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
   devToolbar: { enabled: false },

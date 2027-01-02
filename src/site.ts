@@ -17,6 +17,8 @@ export const SITE = {
   },
   mastodon: {
     profile: "https://mastodon.social/@dominikhofer_me",
+    /** The account's ActivityPub id, which only its own server can sign for. */
+    actorId: "https://mastodon.social/ap/users/117535547222683470",
   },
   bookhive: {
     profile: "https://bookhive.buzz/profile/dominikhofer.me",
