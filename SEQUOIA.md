@@ -50,6 +50,8 @@ The Spotify refresh token and the PDS session are stored in D1, in the same keyâ
    ```
 
    `FEDIFY_SYNC_TOKEN` is any long random string, such as `openssl rand -hex 32`.
+
+   After a change to the Worker in the Cloudflare dashboard, the preview command fails until the next production deploy, because it has no `--force` option like `cf deploy`.
 2. Check in *My Profile* > *API Tokens* that the build's API token has *D1: Edit* and *Queues: Edit*.
 3. Create a deploy hook for `main` in *Settings* > *Build* > *Deploy Hooks*.
 4. Add the Worker's secrets once:
