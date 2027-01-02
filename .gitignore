@@ -6,6 +6,10 @@
 /.cloudflare/
 /.dev.vars*
 
+# Left over from Wrangler; the local database can hold private keys
+/.wrangler/
+/worker-configuration.d.ts
+
 # Sequoia
 /.sequoia-state.json
 
