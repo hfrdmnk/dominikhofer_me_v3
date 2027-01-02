@@ -47,25 +47,6 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" };
   <main class="dashboard">
     <PageTitle title="Fediverse" kicker={`@${BLOG_IDENTIFIER}@${new URL(SITE.url).host}`} />
 
-    <section class="dashboard__section" aria-labelledby="followers">
-      <h2 class="dashboard__heading" id="followers">{followers.length === 1 ? "1 follower" : `${followers.length} followers`}</h2>
-      {followers.length > 0 && (
-        <ul class="dashboard__followers">
-          {followers.toReversed().map(({ actorId, name, url, handle, avatar }) => (
-            <li>
-              <a class="account" href={url ?? actorId} {...newTab}>
-                <span class="account__avatar">{avatar && <img src={avatarUrl(avatar)} alt="" loading="lazy">}</span>
-                <span class="account__text">
-                  <span class="account__name">{name ?? new URL(actorId).host}</span>
-                  <span class="account__handle">{handle ?? actorId}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-
     <section class="dashboard__section" aria-labelledby="activity">
       <h2 class="dashboard__heading" id="activity">Latest activity</h2>
       {activity.length === 0 && <p class="dashboard__empty">Follows, likes, boosts and replies will show up here.</p>}
@@ -92,6 +73,25 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" };
           );
         })}
       </ol>
+    </section>
+
+    <section class="dashboard__section" aria-labelledby="followers">
+      <h2 class="dashboard__heading" id="followers">{followers.length === 1 ? "1 follower" : `${followers.length} followers`}</h2>
+      {followers.length > 0 && (
+        <ul class="dashboard__followers">
+          {followers.toReversed().map(({ actorId, name, url, handle, avatar }) => (
+            <li>
+              <a class="account" href={url ?? actorId} {...newTab}>
+                <span class="account__avatar">{avatar && <img src={avatarUrl(avatar)} alt="" loading="lazy">}</span>
+                <span class="account__text">
+                  <span class="account__name">{name ?? new URL(actorId).host}</span>
+                  <span class="account__handle">{handle ?? actorId}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   </main>
 </body>
