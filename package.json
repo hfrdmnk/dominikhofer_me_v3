@@ -44,7 +44,7 @@
     "remark-math": "^6.0.0",
     "sanitize-html": "^2.18.1",
     "satori": "^0.67.0",
-    "sequoia-cli": "0.5.7",
+    "sequoia-cli": "0.5.8",
     "sharp": "^0.35.5",
     "temporal-polyfill": "^1.0.6",
     "unist-util-visit": "^5.1.0"
