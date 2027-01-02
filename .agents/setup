@@ -35,6 +35,8 @@ if [[ $(node --version 2>/dev/null || true) != "v$node_version" ]]; then
         "https://nodejs.org/dist/v${node_version}/$archive" \
         "https://nodejs.org/dist/v${node_version}/SHASUMS256.txt"
     (cd "$tmp_dir" && sha256sum --check --ignore-missing SHASUMS256.txt)
+    # Unpacking over another npm version leaves files behind that break npm.
+    sudo rm -rf /usr/local/lib/node_modules/npm
     sudo tar --extract --xz --file "$tmp_dir/$archive" --directory /usr/local --strip-components=1
 fi
 node --version
