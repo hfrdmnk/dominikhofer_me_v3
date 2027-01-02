@@ -13,9 +13,9 @@ if [ "${latest%%[!0-9a-f]*}" != "$current" ]; then
     exit
 fi
 
-pnpm run deploy
+# Without --force, cf refuses to deploy after any change in the Cloudflare dashboard, such as a new secret.
+pnpm run deploy --force
 
-# After the deploy, because the first deploy creates the database.
 pnpm run db:migrate
 
 curl --fail-with-body --silent --show-error \

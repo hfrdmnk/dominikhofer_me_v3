@@ -9,7 +9,7 @@ import { scrobble, type ScrobblerEnv } from "./scrobbler";
 const logger = getLogger(["dominikhofer", "federation"]);
 
 // SocialSpec files are static and get their CORS headers from _headers. The Worker runs
-// first for them (see wrangler.jsonc) to answer browser preflights.
+// first for them (see cloudflare.config.ts) to answer browser preflights.
 const SOCIALSPEC_FILES = new Set(["/.well-known/about.md", "/.well-known/contact.vcf", "/.well-known/following.opml"]);
 const PREFLIGHT_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -44,7 +44,7 @@ export default {
       }
     }
   },
-  // Scrobbles Spotify on one cron in wrangler.jsonc. On the other, starts a Workers Builds
+  // Scrobbles Spotify on one cron in cloudflare.config.ts. On the other, starts a Workers Builds
   // build of main, which rebuilds the site.
   async scheduled(controller, env) {
     if (controller.cron === SCROBBLE_CRON) return scrobble(env as Env & ScrobblerEnv);

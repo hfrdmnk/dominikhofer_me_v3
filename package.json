@@ -13,11 +13,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler dev",
-    "check": "wrangler types && astro check",
+    "preview": "astro preview",
+    "check": "cf workers types && astro check",
     "test": "tsx --test tests/*.test.*",
-    "deploy": "wrangler deploy",
-    "db:migrate": "wrangler d1 migrations apply DB --remote"
+    "deploy": "cf deploy --prebuilt",
+    "db:migrate": "cf d1 migrations apply 1bed7a74-98bd-4d79-999f-34879ee6fd4a"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
@@ -25,12 +25,12 @@
     "@garmin/fitsdk": "^21.208.0",
     "@types/node": "^26.6.12",
     "@types/sanitize-html": "^2.16.2",
+    "cf": "^1.4.0",
     "tsx": "^4.23.15",
-    "typescript": "5.9.3",
-    "wrangler": "^4.151.2"
+    "typescript": "5.9.3"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.0",
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/markdown-remark": "^7.3.3",
     "@astrojs/mdx": "^8.1.0",
     "@fedify/cfworkers": "^2.4.4",

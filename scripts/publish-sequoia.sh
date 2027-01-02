@@ -308,7 +308,7 @@ jq \
     --argjson bluesky "$bluesky" \
     --arg content_dir "$stage_dir" \
     --arg public_dir "$root_dir/static" \
-    --arg output_dir "$root_dir/dist/client" \
+    --arg output_dir "$root_dir/.cloudflare/output/v1/workers/default/assets" \
     --argjson ignore "$ignore_json" \
     '.contentDir = $content_dir
     | .publicDir = $public_dir
