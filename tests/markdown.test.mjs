@@ -46,3 +46,14 @@ test("videos in a post bundle play from the post's URL", async () => {
     '<p><video src="/image-test/clip.mp4" controls playsinline preload="metadata"></video></p>',
   );
 });
+
+test("only an all-italic last paragraph of a quote is its attribution", async () => {
+  assert.equal(
+    await render("> A quote.\n>\n> _— Peter Suhm_"),
+    '<blockquote>\n<p>A quote.</p>\n<p class="attribution"><em>— Peter Suhm</em></p>\n</blockquote>',
+  );
+  assert.equal(
+    await render("> A quote.\n>\n> Not _being_ your job."),
+    "<blockquote>\n<p>A quote.</p>\n<p>Not <em>being</em> your job.</p>\n</blockquote>",
+  );
+});

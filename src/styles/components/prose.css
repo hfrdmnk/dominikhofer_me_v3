@@ -95,14 +95,14 @@
             }
         }
 
-        p:last-of-type:not(:has(> em:only-child))::after,
-        p:has(+ p:last-of-type > em:only-child)::after {
+        p:last-of-type:not(.attribution)::after,
+        p:has(+ .attribution)::after {
             content: "\201D";
             color: var(--tertiary);
         }
 
         /* Attribution: final italic-only paragraph, authored as `_— Peter Suhm_` */
-        p:last-of-type:has(> em:only-child) {
+        .attribution {
             --italic-weight: var(--font-italic-regular);
 
             color: var(--secondary);

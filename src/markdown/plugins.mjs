@@ -108,6 +108,7 @@ const text = (node) =>
 /**
  * Reproduces Hugo's render hooks and Goldmark output:
  * links, responsive images, footnotes and the `.highlight` code wrapper.
+ * Also marks the attribution line of a quote.
  */
 export function rehypeHugoCompat() {
   return (tree, file) => {
@@ -178,6 +179,14 @@ export function rehypeHugoCompat() {
           ],
         };
         return SKIP;
+      }
+
+      // CSS can't tell `_— Peter Suhm_` from a sentence with one italic word, because :only-child ignores text.
+      if (node.tagName === "blockquote") {
+        const last = node.children.findLast((child) => child.type === "element");
+        if (last?.tagName === "p" && last.children.length === 1 && last.children[0].tagName === "em") {
+          last.properties.className = ["attribution"];
+        }
       }
 
       if (node.tagName === "pre") {
