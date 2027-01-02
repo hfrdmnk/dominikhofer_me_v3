@@ -167,14 +167,15 @@ state_at_uri() {
 queue_bluesky_posts() {
     max_age_days=$(jq '.bluesky.maxAgeDays' "$source_config")
     cutoff=$(node -p "new Date(Date.now() - $max_age_days * 864e5).toISOString()")
+    site_url=$(jq -r '.siteUrl' "$source_config")
 
     jq -r --arg cutoff "$cutoff" \
         '.posts[] | select(.bskyPostRef == null and .lastPublished > $cutoff) | .atUri' "$state_file" |
     while IFS=/ read -r _ _ repo collection rkey; do
         record=$(curl --fail --silent --show-error --retry 3 \
             "$PDS_URL/xrpc/com.atproto.repo.getRecord?repo=$repo&collection=$collection&rkey=$rkey")
-        url=$(printf '%s' "$record" | jq -r --arg cutoff "$cutoff" \
-            '.value | select(.bskyPostRef == null and .publishedAt > $cutoff) | .canonicalUrl')
+        url=$(printf '%s' "$record" | jq -r --arg cutoff "$cutoff" --arg site_url "$site_url" \
+            '.value | select(.bskyPostRef == null and .publishedAt > $cutoff) | $site_url + .path')
         if [ -n "$url" ]; then
             echo "Waiting for $url"
             curl --fail --silent --show-error --location --output /dev/null \
