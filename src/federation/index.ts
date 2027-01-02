@@ -1,7 +1,9 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { createFederationBuilder, generateCryptoKeyPair, type Federation } from "@fedify/fedify";
+import { createFederationBuilder, generateCryptoKeyPair, type Federation, type InboxContext } from "@fedify/fedify";
 import {
   Accept,
+  type Activity,
+  type Actor,
   Article,
   Create,
   Delete,
@@ -119,6 +121,15 @@ builder.setObjectDispatcher(Article, "/ap/posts/{slug}", async (ctx, { slug }) =
   return post ? toArticle(ctx, post) : null;
 });
 
+/** The account that sent an activity, or undefined when its address leads to another account. */
+async function getSender(ctx: InboxContext<ContextData>, activity: Activity): Promise<(Actor & { id: URL }) | undefined> {
+  // Read first, because getActor() replaces the id that Fedify verified with that of the
+  // account it fetches, which may be someone else's after a redirect.
+  const verifiedId = activity.actorId?.href;
+  const actor = await activity.getActor(ctx);
+  return actor?.id != null && actor.id.href === verifiedId ? (actor as Actor & { id: URL }) : undefined;
+}
+
 builder
   .setInboxListeners("/users/{identifier}/inbox", "/inbox")
   // Mastodon delivers replies to the shared inbox, and many servers only show their
@@ -128,8 +139,8 @@ builder
     if (follow.id == null || follow.objectId == null) return;
     const parsed = ctx.parseUri(follow.objectId);
     if (parsed?.type !== "actor" || parsed.identifier !== BLOG_IDENTIFIER) return;
-    const follower = await follow.getActor(ctx);
-    if (follower?.id == null || follower.inboxId == null) return;
+    const follower = await getSender(ctx, follow);
+    if (follower?.inboxId == null) return;
     await ctx.data.store.addFollower({
       actorId: follower.id.href,
       inboxUrl: follower.inboxId.href,
@@ -163,8 +174,10 @@ builder
     const slug =
       parent?.postSlug ?? (parsed?.type === "object" && parsed.class === Article ? parsed.values.slug : undefined);
     if (!slug || !(await getFederatedPost(slug))) return;
-    const author = await create.getActor(ctx);
-    if (author?.id == null || author.id.href !== create.actorId?.href) return;
+    const author = await getSender(ctx, create);
+    if (!author) return;
+    // Nobody can post for another account, or under an address on another server.
+    if (note.attributionId?.href !== author.id.href || note.id.origin !== author.id.origin) return;
     const icon = await author.getIcon(ctx);
     await ctx.data.store.saveComment({
       id: note.id.href,
@@ -187,11 +200,12 @@ builder
     const existing = await ctx.data.store.getComment(note.id.href);
     // Only the author can edit a reply.
     if (existing?.authorId !== update.actorId.href) return;
-    const author = await update.getActor(ctx);
-    const icon = await author?.getIcon(ctx);
+    const author = await getSender(ctx, update);
+    if (!author) return;
+    const icon = await author.getIcon(ctx);
     await ctx.data.store.saveComment({
       ...existing,
-      authorName: author?.name?.toString() || author?.preferredUsername?.toString() || existing.authorName,
+      authorName: author.name?.toString() || author.preferredUsername?.toString() || existing.authorName,
       authorAvatar: icon?.url instanceof URL ? icon.url.href : existing.authorAvatar,
       content: sanitizeComment(note.content?.toString() ?? ""),
     });
